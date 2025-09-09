@@ -15,6 +15,7 @@ const { logger } = require("../../../shared/logger");
 const Notification = require("../notification/Notification");
 const GroceryCategory = require("../grocery/GroceryCategory");
 const getRRule = require("../../../util/rrule");
+const { recurringTaskService } = require("./RecurringTask/recurringTask.service");
 
 const postTask = async (userData, payload) => {
   validateFields(payload, [
@@ -68,11 +69,8 @@ const postTask = async (userData, payload) => {
     taskName: payload.taskName,
     startDateStr: payload.startDateStr,
     startTimeStr: payload.startTimeStr,
-    endDateStr: payload.endDateStr,
-    endTimeStr: payload.endTimeStr,
     dayOfWeek: payload.dayOfWeek,
     startDateTime,
-    endDateTime,
     dayOfWeek,
     ...(payload.recurrence && { recurrence: payload.recurrence }),
     ...(payload.taskDetails && { taskDetails: payload.taskDetails }),
@@ -81,11 +79,6 @@ const postTask = async (userData, payload) => {
     }),
   };
 
-  if(payload.recurrence === TaskRecurrence.RECURRENT){
-    validateFields(payload, ["freq", "interval", "days", 'months'])
-    const {freq, interval, days, months} = payload
-    taskData.recurrenceRule = getRRule(freq, interval, days, months)
-  }
 
   postNotification(
     "New Task",
@@ -94,6 +87,10 @@ const postTask = async (userData, payload) => {
   );
 
   const task = await Task.create(taskData);
+  
+  if(payload.recurrence === TaskRecurrence.RECURRENT){
+    recurringTaskService.createRecurringTask(task._id, payload)
+  }
 
   return task;
 };

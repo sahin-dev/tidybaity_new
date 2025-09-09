@@ -1,5 +1,4 @@
 
-const {RRule} = require("rrule")
 
 const getRRule = (freq,interval,days,months)=>{
     let rruleStr= null
@@ -33,7 +32,7 @@ const getRRule = (freq,interval,days,months)=>{
        }
     }
 
-    return RRule.fromString(rruleStr)
+    return rruleStr
    
     
 }

@@ -53,18 +53,7 @@ const TaskSchema = new Schema(
       type: Date,
       required: true,
     },
-    endDateStr: {
-      type: String, // MM/DD/YYYY
-      required: true,
-    },
-    endTimeStr: {
-      type: String, // HH:MM AM/PM
-      required: true,
-    },
-    endDateTime: {
-      type: Date,
-      required: true,
-    },
+    
     dayOfWeek: {
       type: String,
       required: true,
