@@ -30,12 +30,16 @@ const TaskSchema = new Schema(
     recurrence: {
       type: String,
       enum: {
-        values: [TaskRecurrence.ONE_TIME, TaskRecurrence.WEEKLY],
+        values: [TaskRecurrence.ONE_TIME, TaskRecurrence.RECURRENT],
         message: `Invalid recurrence value. Allowed values: ${Object.values(
           TaskRecurrence
         ).join(", ")}`,
       },
       default: TaskRecurrence.ONE_TIME,
+    },
+    recurrenceRule:{
+      type: String,
+      required:false
     },
     startDateStr: {
       type: String, // MM/DD/YYYY

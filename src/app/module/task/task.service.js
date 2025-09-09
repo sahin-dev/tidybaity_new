@@ -14,6 +14,7 @@ const { TaskRecurrence, ENUM_USER_ROLE } = require("../../../util/enum");
 const { logger } = require("../../../shared/logger");
 const Notification = require("../notification/Notification");
 const GroceryCategory = require("../grocery/GroceryCategory");
+const getRRule = require("../../../util/rrule");
 
 const postTask = async (userData, payload) => {
   validateFields(payload, [
@@ -58,6 +59,8 @@ const postTask = async (userData, payload) => {
     weekday: "long",
   });
 
+
+
   const taskData = {
     user: userData.userId,
     assignedTo: payload.assignedTo,
@@ -77,6 +80,12 @@ const postTask = async (userData, payload) => {
       additionalMessage: payload.additionalMessage,
     }),
   };
+
+  if(payload.recurrence === TaskRecurrence.RECURRENT){
+    validateFields(payload, ["freq", "interval", "days", 'months'])
+    const {freq, interval, days, months} = payload
+    taskData.recurrenceRule = getRRule(freq, interval, days, months)
+  }
 
   postNotification(
     "New Task",

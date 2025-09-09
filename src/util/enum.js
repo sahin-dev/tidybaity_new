@@ -6,7 +6,7 @@ const ENUM_USER_ROLE = {
 
 const TaskRecurrence = {
   ONE_TIME: "one_time",
-  WEEKLY: "weekly",
+  RECURRENT: "recurrent",
 };
 
 const TaskStatus = {
