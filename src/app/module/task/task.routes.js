@@ -20,7 +20,7 @@ router
   )
   .get(
     "/get-all-task",
-    auth(config.auth_level.employee),
+    auth(config.auth_level.admin),
     TaskController.getAllTask
   )
   .patch(
