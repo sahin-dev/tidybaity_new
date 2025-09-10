@@ -1,5 +1,5 @@
-import { RRule } from "rrule"
-import RecurringTask from "./RecurringTask"
+const  {RRule}  = require("rrule")
+const RecurringTask  = require("./RecurringTask")
 
 const { TaskRecurrence } = require("../../../../util/enum")
 const getRRule = require("../../../../util/rrule")
@@ -14,11 +14,19 @@ const createRecurringTask  = async (taskId,payload)=>{
     const {freq, interval, days, months} = payload
     let recurrenceRule = getRRule(freq, interval, days, months)
 
-    await RecurringTask.create({task:taskId, recurrenceRule:recurrenceRule,nextRunAt:RRule.fromString(recurrenceRule).after(new Date())})
+    
+  const startDateTime = new Date(
+    `${payload.startDateStr} ${payload.startTimeStr}`
+  );
+
+
+    await RecurringTask.create({task:taskId, recurrenceRule:recurrenceRule,nextRunAt:RRule.fromString(recurrenceRule).after(new Date(startDateTime))})
   }
 
 }
 
-export const recurringTaskService = {
+ const recurringTaskService = {
     createRecurringTask
 }
+
+module.exports = recurringTaskService

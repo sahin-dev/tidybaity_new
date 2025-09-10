@@ -28,6 +28,24 @@ class JobScheduler {
 
             console.log(this.agenda ? "Agenda initialized": "Agenda initialization failed");
 
+            this.agenda.on("start", (job) => {
+                console.log(`[Agenda] Job started: ${job.attrs.name}`);
+            });
+
+            this.agenda.on("success", (job) => {
+                console.log(`[Agenda] Job finished successfully: ${job.attrs.name}`);
+            });
+
+            this.agenda.on("fail", (err, job) => {
+                console.error(
+                `[Agenda] Job failed: ${job.attrs.name}, Error: ${err.message}`
+                );
+            });
+
+            this.agenda.on("complete", (job) => {
+                console.log(`[Agenda] Job completed (success/fail): ${job.attrs.name}`);
+            });
+
      
         }catch(err){
             console.log("Error initializing agenda: ", err.message);

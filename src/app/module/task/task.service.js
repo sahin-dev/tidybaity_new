@@ -14,7 +14,6 @@ const { TaskRecurrence, ENUM_USER_ROLE } = require("../../../util/enum");
 const { logger } = require("../../../shared/logger");
 const Notification = require("../notification/Notification");
 const GroceryCategory = require("../grocery/GroceryCategory");
-const getRRule = require("../../../util/rrule");
 const { recurringTaskService } = require("./RecurringTask/recurringTask.service");
 
 const postTask = async (userData, payload) => {
@@ -24,8 +23,6 @@ const postTask = async (userData, payload) => {
     "taskName",
     "startDateStr",
     "startTimeStr",
-    "endDateStr",
-    "endTimeStr",
   ]);
 
   dateTimeValidator(payload.startDateStr, payload.startTimeStr);
@@ -94,6 +91,7 @@ const postTask = async (userData, payload) => {
 
   return task;
 };
+
 
 const getTask = async (userData, query) => {
   validateFields(query, ["taskId"]);

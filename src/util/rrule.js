@@ -37,5 +37,4 @@ const getRRule = (freq,interval,days,months)=>{
     
 }
 
-
 module.exports = getRRule

@@ -8,21 +8,24 @@ const { default: mongoose } = require("mongoose")
 
 const taskWatcher = async ()=> {
     const tasks = await RecurringTask.find({})
+
     tasks.forEach(async rTask => {
         let currentDate = new Date()
-        let nextRunAt = new Date(rTask.nextRunAt)
+        let nextRun = new Date(rTask.nextRunAt)
 
-        if(currentDate >= nextRunAt){
+        if(currentDate >= nextRun){
 
             try {
-                let calculatedNextRun = RRule.fromString(rTask.recurrenceRule).after(new Date())
+                let calculatedNextRun = RRule.fromString(rTask.recurrenceRule).after(new Date(), true)
                 const payload = await Task.findById(rTask.task)
 
                 
-                const startDateTime = new Date(
-                    `${payload.startDateStr} ${payload.startTimeStr}`
-                );
+                const startDateTime = nextRun
 
+                
+                  const dayOfWeek = startDateTime.toLocaleDateString("en-us", {
+                    weekday: "long",
+                  });
 
 
                 const taskData = {
@@ -30,25 +33,24 @@ const taskWatcher = async ()=> {
                     assignedTo: payload.assignedTo,
                     room: payload.room,
                     taskName: payload.taskName,
-                    startDateStr: payload.startDateStr,
-                    startTimeStr: payload.startTimeStr,
-                    dayOfWeek: payload.dayOfWeek,
+                    startDateStr: `${nextRun.getMonth()}-${nextRun.getDate()}-${nextRun.getFullYear()}`,
+                    startTimeStr: `${nextRun.getUTCHours()}:${nextRun.getUTCMinutes()}`,
                     startDateTime,
                     dayOfWeek,
-                    ...(payload.recurrence && { recurrence: payload.recurrence }),
+                    recurrence:TaskRecurrence.ONE_TIME,
                     ...(payload.taskDetails && { taskDetails: payload.taskDetails }),
                     ...(payload.additionalMessage && {
                     additionalMessage: payload.additionalMessage,
                     }),
                 };
 
-                
-                const session = mongoose.startSession()
+                //Post new task
 
-                await session.withTransaction(async ()=>{
-                        await RecurringTask.findByIdAndUpdate(rTask._id,{nextRunAt:calculatedNextRun, lastRunAt})
-                        await Task.create(taskData)
-                })
+                await TaskService.postTask(payload.user, taskData)
+                //Update recurrent time for the task
+               
+                await RecurringTask.findByIdAndUpdate(rTask._id,{nextRunAt:calculatedNextRun, lastRunAt})
+   
             }catch(err){
                 console.log("Failed task watcher",err)
             }
