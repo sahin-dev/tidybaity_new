@@ -21,7 +21,7 @@ const taskWatcher = async ()=> {
 
                 
                 const startDateTime = nextRun
-
+                const endDateTime = new Date(startDateTime.getTime() + (parseInt(payload.duration) * 1000))
                 
                   const dayOfWeek = startDateTime.toLocaleDateString("en-us", {
                     weekday: "long",
@@ -36,6 +36,7 @@ const taskWatcher = async ()=> {
                     startDateStr: `${nextRun.getMonth()}-${nextRun.getDate()}-${nextRun.getFullYear()}`,
                     startTimeStr: `${nextRun.getUTCHours()}:${nextRun.getUTCMinutes()}`,
                     startDateTime,
+                    endDateTime,
                     dayOfWeek,
                     recurrence:TaskRecurrence.ONE_TIME,
                     ...(payload.taskDetails && { taskDetails: payload.taskDetails }),

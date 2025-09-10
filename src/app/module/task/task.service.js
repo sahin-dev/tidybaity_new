@@ -23,6 +23,7 @@ const postTask = async (userData, payload) => {
     "taskName",
     "startDateStr",
     "startTimeStr",
+    "duration"
   ]);
 
   dateTimeValidator(payload.startDateStr, payload.startTimeStr);
@@ -52,7 +53,7 @@ const postTask = async (userData, payload) => {
   const startDateTime = new Date(
     `${payload.startDateStr} ${payload.startTimeStr}`
   );
-  const endDateTime = new Date(`${payload.endDateStr} ${payload.endTimeStr}`);
+  const endDateTime = new Date(startDateTime.getTime() + (parseInt(payload.duration) * 1000));
   const dayOfWeek = startDateTime.toLocaleDateString("en-us", {
     weekday: "long",
   });
@@ -68,6 +69,7 @@ const postTask = async (userData, payload) => {
     startTimeStr: payload.startTimeStr,
     dayOfWeek: payload.dayOfWeek,
     startDateTime,
+    endDateTime,
     dayOfWeek,
     ...(payload.recurrence && { recurrence: payload.recurrence }),
     ...(payload.taskDetails && { taskDetails: payload.taskDetails }),
