@@ -3,7 +3,6 @@ const { TaskRecurrence } = require("../../../../util/enum")
 const RecurringTask = require("../../task/RecurringTask/RecurringTask")
 const Task = require("../../task/Task")
 const TaskService = require("../../task/task.service")
-const { default: mongoose } = require("mongoose")
 
 
 const taskWatcher = async ()=> {
@@ -50,7 +49,7 @@ const taskWatcher = async ()=> {
                 await TaskService.postTask(payload.user, taskData)
                 //Update recurrent time for the task
                
-                await RecurringTask.findByIdAndUpdate(rTask._id,{nextRunAt:calculatedNextRun, lastRunAt})
+                await RecurringTask.findByIdAndUpdate(rTask._id,{nextRunAt:calculatedNextRun, lastRunAt:nextRun})
    
             }catch(err){
                 console.log("Failed task watcher",err)

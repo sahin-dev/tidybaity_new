@@ -10,7 +10,7 @@ const User = require("../user/User");
 const Grocery = require("../grocery/Grocery");
 const Room = require("../Room/Room");
 const postNotification = require("../../../util/postNotification");
-const { TaskRecurrence, ENUM_USER_ROLE } = require("../../../util/enum");
+const { TaskRecurrence, ENUM_USER_ROLE, TaskStatus } = require("../../../util/enum");
 const { logger } = require("../../../shared/logger");
 const Notification = require("../notification/Notification");
 const GroceryCategory = require("../grocery/GroceryCategory");
@@ -196,6 +196,29 @@ const getAllTask = async (userData, query) => {
     result,
   };
 };
+
+
+const getDayWiseTask = async ()=>{
+  const currentDate = new Date()
+
+  const allTask = await Task.find({startDateTime:{$lte:{currentDate}, status:TaskStatus.PENDING}})
+  const dayUserMap = new Map()
+
+  const dayOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+  let formatter = new Intl.DateTimeFormat('en', {weekday:'long',})
+
+  dayOfWeek.forEach((day,idx) => {
+    const tasks = allTask.filter(task => {
+      let taskdate = new Date(task.startDateTime)
+      if (formatter.format(taskdate) === day){
+        return true
+      }
+      return false
+    })
+    dayUserMap.set(day, tasks)
+  })
+}
+
 
 const updateTask = async (userData, payload) => {
   validateFields(payload, ["taskId"]);

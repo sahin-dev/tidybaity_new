@@ -20,7 +20,7 @@ const createRecurringTask  = async (taskId,payload)=>{
   );
 
 
-    await RecurringTask.create({task:taskId, recurrenceRule:recurrenceRule,nextRunAt:RRule.fromString(recurrenceRule).after(new Date(startDateTime))})
+    return await RecurringTask.create({task:taskId, recurrenceRule:recurrenceRule,nextRunAt:RRule.fromString(recurrenceRule).after(new Date(startDateTime))})
   }
 
 }
