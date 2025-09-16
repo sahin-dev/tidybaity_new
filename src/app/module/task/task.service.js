@@ -14,7 +14,9 @@ const { TaskRecurrence, ENUM_USER_ROLE, TaskStatus } = require("../../../util/en
 const { logger } = require("../../../shared/logger");
 const Notification = require("../notification/Notification");
 const GroceryCategory = require("../grocery/GroceryCategory");
-const { recurringTaskService } = require("./RecurringTask/recurringTask.service");
+const RecurringTaskService = require("./RecurringTask/recurringTask.service");
+const { formateDate, formateTime } = require("../../../util/formateDate");
+const { now } = require("mongoose");
 
 const postTask = async (userData, payload) => {
   validateFields(payload, [
@@ -25,6 +27,7 @@ const postTask = async (userData, payload) => {
     "startTimeStr",
     "duration"
   ]);
+
 
   dateTimeValidator(payload.startDateStr, payload.startTimeStr);
   dateTimeValidator(payload.endDateStr, payload.endTimeStr);
@@ -53,10 +56,15 @@ const postTask = async (userData, payload) => {
   const startDateTime = new Date(
     `${payload.startDateStr} ${payload.startTimeStr}`
   );
-  const endDateTime = new Date(startDateTime.getTime() + (parseInt(payload.duration) * 1000));
+  const endDateTime = new Date(startDateTime.getTime() + (parseInt(payload.duration)* 60 * 1000));
   const dayOfWeek = startDateTime.toLocaleDateString("en-us", {
     weekday: "long",
   });
+
+  const endDateStr = formateDate(endDateTime)
+
+  const endTimeStr = formateTime(endDateTime)
+
 
 
 
@@ -67,9 +75,12 @@ const postTask = async (userData, payload) => {
     taskName: payload.taskName,
     startDateStr: payload.startDateStr,
     startTimeStr: payload.startTimeStr,
+    endDateStr,
+    endTimeStr,
     dayOfWeek: payload.dayOfWeek,
     startDateTime,
     endDateTime,
+    duration:payload.duration,
     dayOfWeek,
     ...(payload.recurrence && { recurrence: payload.recurrence }),
     ...(payload.taskDetails && { taskDetails: payload.taskDetails }),
@@ -88,8 +99,10 @@ const postTask = async (userData, payload) => {
   const task = await Task.create(taskData);
   
   if(payload.recurrence === TaskRecurrence.RECURRENT){
-    recurringTaskService.createRecurringTask(task._id, payload)
+    RecurringTaskService.createRecurringTask(task._id, payload)
   }
+
+
 
   return task;
 };
@@ -111,13 +124,21 @@ const getTask = async (userData, query) => {
 };
 
 const getMyTask = async (userData, query) => {
+
   const taskQuery = new QueryBuilder(
     Task.find({ user: userData.userId })
       .populate([
         {
           path: "assignedTo",
           select: "firstName lastName email profile_image workingDay",
-        },
+        },{
+          path:"room",
+          select:"name -_id",
+          populate: {
+      path: "house",                    // <-- populate the house reference
+      select: "name -_id",       // choose whatever fields you need
+          },
+        }
       ])
       .lean(),
     query
@@ -128,25 +149,47 @@ const getMyTask = async (userData, query) => {
     .paginate()
     .fields();
 
-  const [result, meta] = await Promise.all([
+  let [result, meta] = await Promise.all([
     taskQuery.modelQuery,
     taskQuery.countTotal(),
   ]);
 
+
+
+  if (query.status === "pending"){
+    result = result.filter( task => task.recurrence === TaskRecurrence.RECURRENT)
+     return {
+    meta,
+    result
+  };
+  }else {
+    result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+  }
+  result = getDateWiseTask(result)
+
+
   return {
     meta,
-    result,
+    result
   };
 };
 
 const getEmployeeSpecificTask = async (userData, query) => {
+
   const taskQuery = new QueryBuilder(
-    Task.find({ assignedTo: userData.userId })
+    Task.find({ assignedTo: userData.userId,  startDateTime: { $gte: new Date().setUTCHours(0,0,0,0) }})
       .populate([
         {
           path: "assignedTo",
           select: "firstName lastName email profile_image workingDay",
-        },
+        },{
+          path:"room",
+          select:"name -_id",
+          populate: {
+      path: "house",                    // <-- populate the house reference
+      select: "name -_id",       // choose whatever fields you need
+          },
+        }
       ])
       .lean(),
     query
@@ -157,10 +200,12 @@ const getEmployeeSpecificTask = async (userData, query) => {
     .paginate()
     .fields();
 
-  const [result, meta] = await Promise.all([
+  let [result, meta] = await Promise.all([
     taskQuery.modelQuery,
     taskQuery.countTotal(),
   ]);
+
+  result = getDateWiseTask(result)
 
   return {
     meta,
@@ -198,14 +243,13 @@ const getAllTask = async (userData, query) => {
 };
 
 
-const getDayWiseTask = async ()=>{
-  const currentDate = new Date()
+const getDayWiseTask = (allTask)=>{
 
-  const allTask = await Task.find({startDateTime:{$lte:{currentDate}, status:TaskStatus.PENDING}})
   const dayUserMap = new Map()
 
   const dayOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
   let formatter = new Intl.DateTimeFormat('en', {weekday:'long',})
+  
 
   dayOfWeek.forEach((day,idx) => {
     const tasks = allTask.filter(task => {
@@ -217,6 +261,29 @@ const getDayWiseTask = async ()=>{
     })
     dayUserMap.set(day, tasks)
   })
+
+
+  return Object.fromEntries(dayUserMap)
+}
+
+const getDateWiseTask = (allTask)=>{
+  const taskMap = new Map()
+
+  allTask.forEach(task => {
+    let date = task.startDateStr
+    if (!taskMap.has(date)){
+        let taskList = []
+        taskList.push(task)
+        taskMap.set(date, taskList)
+    }else {
+      let taskList = taskMap.get(date)
+      taskList.push(task)
+    }
+  })
+
+
+
+  return Object.fromEntries(taskMap)
 }
 
 

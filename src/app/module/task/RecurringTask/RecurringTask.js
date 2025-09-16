@@ -8,11 +8,11 @@ const RecurringTaskSchema = new Schema({
         ref:"Task",
         required:true
     },
-    lastRunAt:{
+    previous:{
         type:Date,
         required:false
     },
-    nextRunAt:{
+    next:{
         type:Date,
         required:true,
     },

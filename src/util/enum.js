@@ -14,6 +14,7 @@ const TaskStatus = {
   CANCELLED: "cancelled",
   ONGOING: "ongoing",
   COMPLETED: "completed",
+  SCHEDULED:'scheduled'
 };
 
 const GroceryRecurrence = {

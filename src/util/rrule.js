@@ -5,7 +5,7 @@ const getRRule = (freq,interval,days,months)=>{
 
 
     if (freq === 'DAILY'){
-       rruleStr= `FREQ=${ferq};INTERVAL=${interval}`
+       rruleStr= `FREQ=${freq};INTERVAL=${interval}`
     }
     else if (freq === 'WEEKLY'){
        rruleStr= `FREQ=${freq};INTERVAL=${interval}`

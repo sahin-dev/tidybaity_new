@@ -37,6 +37,10 @@ const TaskSchema = new Schema(
       },
       default: TaskRecurrence.ONE_TIME,
     },
+    recurrenceStr:{
+      type:String,
+      required:false
+    },
     recurrenceRule:{
       type: String,
       required:false
@@ -52,6 +56,19 @@ const TaskSchema = new Schema(
     startDateTime: {
       type: Date,
       required: true,
+    },
+    endDateTime:{
+      type:Date,
+      required:true
+    },
+    endTimeStr:{
+      type:String,
+      required:true,
+
+    },
+    endDateStr:{
+      type:String,
+      required:true
     },
     duration:{
       type:Number,

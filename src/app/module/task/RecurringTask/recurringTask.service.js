@@ -4,6 +4,7 @@ const RecurringTask  = require("./RecurringTask")
 const { TaskRecurrence } = require("../../../../util/enum")
 const getRRule = require("../../../../util/rrule")
 const validateFields = require("../../../../util/validateFields")
+const Task = require("../Task")
 
 
 const createRecurringTask  = async (taskId,payload)=>{
@@ -19,8 +20,10 @@ const createRecurringTask  = async (taskId,payload)=>{
     `${payload.startDateStr} ${payload.startTimeStr}`
   );
 
+  await Task.findOneAndUpdate({_id:taskId}, {recurrenceRule, recurrenceStr:RRule.fromString(recurrenceRule).toText()})
 
-    return await RecurringTask.create({task:taskId, recurrenceRule:recurrenceRule,nextRunAt:RRule.fromString(recurrenceRule).after(new Date(startDateTime))})
+
+    return await RecurringTask.create({task:taskId, recurrenceRule:recurrenceRule,next:Date.now()})
   }
 
 }
