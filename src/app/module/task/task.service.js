@@ -391,7 +391,7 @@ const deleteTask = async (userData, payload) => {
 const postGrocery = async (userData, payload) => {
   validateFields(payload, [
     "assignedTo",
-    "groceryName",
+    "groceryList",
     "startDateStr",
     "startTimeStr",
     "endDateStr",
@@ -423,7 +423,7 @@ const postGrocery = async (userData, payload) => {
   const groceryData = {
     user: userData.userId,
     assignedTo: payload.assignedTo,
-    groceryName: payload.groceryName,
+    groceryList: payload.groceryList,
     startDateStr: payload.startDateStr,
     startTimeStr: payload.startTimeStr,
     endDateStr: payload.endDateStr,
@@ -555,7 +555,7 @@ const deleteGrocery = async (userData, payload) => {
 };
 
 const getNotifications = async (userData) => {
-  const result = await Notification.find({ toId: userData.userId });
+  const result = await Notification.find({ toId: userData.userId}).sort({createdAt:-1});
 
   return result;
 };

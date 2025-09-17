@@ -15,8 +15,8 @@ const GrocerySchema = new Schema(
       ref: "User",
       required: true,
     },
-    groceryName: {
-      type: String,
+    groceryList: {
+      type: [String],
       required: true,
     },
     recurrence: {
