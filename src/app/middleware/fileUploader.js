@@ -6,7 +6,7 @@ const allowedMimeTypes = [
   "image/png",
   "image/jpg",
   "image/webp",
-  "image/svg",
+  "image/svg+xml",
 ];
 
 const isValidFileType = (mimetype) => allowedMimeTypes.includes(mimetype);

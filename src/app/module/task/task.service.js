@@ -17,6 +17,8 @@ const GroceryCategory = require("../grocery/GroceryCategory");
 const RecurringTaskService = require("./RecurringTask/recurringTask.service");
 const { formateDate, formateTime } = require("../../../util/formateDate");
 const { now } = require("mongoose");
+const getWeekStartEndDays = require("../../../helper/weekStartEnd");
+const parseDateTime = require("../../../util/parseDateTume");
 
 const postTask = async (userData, payload) => {
   validateFields(payload, [
@@ -52,10 +54,18 @@ const postTask = async (userData, payload) => {
       status.BAD_REQUEST,
       `No room found with ID: ${payload.roomId}`
     );
+    let startDateTime = null
+    if(payload.startDateTime){
+      startDateTime = new Date(payload.startDateTime)
+    }
+  else {
+    startDateTime = parseDateTime(
+      `${payload.startDateStr} ${payload.startTimeStr}`
+    )
 
-  const startDateTime = new Date(
-    `${payload.startDateStr} ${payload.startTimeStr}`
-  );
+  }
+
+
   const endDateTime = new Date(startDateTime.getTime() + (parseInt(payload.duration)* 60 * 1000));
   const dayOfWeek = startDateTime.toLocaleDateString("en-us", {
     weekday: "long",
@@ -102,8 +112,6 @@ const postTask = async (userData, payload) => {
     RecurringTaskService.createRecurringTask(task._id, payload)
   }
 
-
-
   return task;
 };
 
@@ -125,18 +133,21 @@ const getTask = async (userData, query) => {
 
 const getMyTask = async (userData, query) => {
 
+  const {start, end} = getWeekStartEndDays()
+  
+
   const taskQuery = new QueryBuilder(
-    Task.find({ user: userData.userId })
+    Task.find({ user: userData.userId, startDateTime:{$gte:start, $lte:end} })
       .populate([
         {
           path: "assignedTo",
-          select: "firstName lastName email profile_image workingDay",
+          select: "firstName lastName email profile_image workingDay jobType",
         },{
           path:"room",
-          select:"name -_id",
+          select:"name",
           populate: {
       path: "house",                    // <-- populate the house reference
-      select: "name -_id",       // choose whatever fields you need
+      select: "name",       // choose whatever fields you need
           },
         }
       ])

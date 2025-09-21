@@ -1,7 +1,17 @@
 
 
-const getRRule = (freq,interval,days,months)=>{
+const getRRule = (freq,interval,days,months, startDateTime)=>{
     let rruleStr= null
+
+     const formatter = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+    });
+    let formattedDate = formatter.format(startDateTime)
+
+    const [hour, minute] = formattedDate.split(":")
+
 
 
     if (freq === 'DAILY'){
@@ -32,7 +42,7 @@ const getRRule = (freq,interval,days,months)=>{
        }
     }
 
-    return rruleStr
+    return rruleStr+=`;BYHOUR=${hour};BYMINUTE=${minute}`
    
     
 }

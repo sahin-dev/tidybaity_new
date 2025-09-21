@@ -13,12 +13,13 @@ const createRecurringTask  = async (taskId,payload)=>{
   if(payload.recurrence === TaskRecurrence.RECURRENT){
     validateFields(payload, ["freq", "interval", "days", 'months'])
     const {freq, interval, days, months} = payload
-    let recurrenceRule = getRRule(freq, interval, days, months)
+    let recurrenceRule = getRRule(freq, interval, days, months, payload.startTimeStr)
 
     
   const startDateTime = new Date(
     `${payload.startDateStr} ${payload.startTimeStr}`
   );
+
 
   await Task.findOneAndUpdate({_id:taskId}, {recurrenceRule, recurrenceStr:RRule.fromString(recurrenceRule).toText()})
 

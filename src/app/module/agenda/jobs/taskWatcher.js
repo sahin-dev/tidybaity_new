@@ -4,6 +4,7 @@ const RecurringTask = require("../../task/RecurringTask/RecurringTask")
 const Task = require("../../task/Task")
 const TaskService = require("../../task/task.service")
 const { formateDate, formateTime } = require("../../../../util/formateDate")
+const getWeekStartEndDays = require("../../../../helper/weekStartEnd")
 
 
 const taskWatcher = async ()=> {
@@ -15,25 +16,18 @@ const taskWatcher = async ()=> {
             
              try {
                
-                let next = new Date(currentDate.getTime() + 6*24*60*60*1000)
-                let calculatedNextDates = RRule.fromString(rTask.recurrenceRule).between(rTask.next,next, true)
+                let { end} = getWeekStartEndDays()
+               
                 const payload = await Task.findById(rTask.task)
+                let calculatedNextDates = RRule.fromString(rTask.recurrenceRule).between(payload.startDateTime,end, true,)
 
                 calculatedNextDates.forEach(async (date) => {
 
                         
                     const startDateTime = date
-                    const endDateTime = new Date(startDateTime.getTime() + (parseInt(payload.duration)* 60 * 1000))
-                    
-                    const dayOfWeek = startDateTime.toLocaleDateString("en-us", {
-                        weekday: "long",
-                    });
-
                     const startDateStr = formateDate(startDateTime)
                     const startTimeStr = formateTime(startDateTime)
 
-                    const endDateStr = formateDate(endDateTime)
-                    const endTimeStr = formateTime(endDateTime)
 
                     const taskData = {
                         userId: payload.user,
@@ -43,11 +37,7 @@ const taskWatcher = async ()=> {
                         taskName: payload.taskName,
                         startDateStr,
                         startTimeStr,
-                        endDateStr,
-                        endTimeStr,
                         startDateTime,
-                        endDateTime,
-                        dayOfWeek,
                         recurrence:TaskRecurrence.ONE_TIME,
                         ...(payload.taskDetails && { taskDetails: payload.taskDetails }),
                         ...(payload.additionalMessage && {
@@ -68,7 +58,7 @@ const taskWatcher = async ()=> {
                 
                 //Update recurrent time for the task
                
-                await RecurringTask.findByIdAndUpdate(rTask._id,{next:next, previous:new Date()})
+                await RecurringTask.findByIdAndUpdate(rTask._id,{next:new Date(end.getTime() + 24 * 60 * 60 * 1000).setUTCHours(0,0,0,0), previous:new Date()})
    
             }catch(err){
                 console.log("Failed task watcher",err)
