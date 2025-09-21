@@ -111,6 +111,8 @@ const addEmployee = async (req) => {
     "breakTimeEnd",
     "workingDay",
     "offDay",
+    "designation",
+    "address"
   ]);
 
   const authData = {
@@ -143,6 +145,8 @@ const addEmployee = async (req) => {
     breakTimeEnd: payload.breakTimeEnd,
     workingDay: convertToArray(payload.workingDay),
     offDay: payload.offDay,
+    designation: payload.designation,
+    address: payload.address
   };
 
   const employee = await User.create(employeeData);
@@ -162,7 +166,7 @@ const addEmployee = async (req) => {
 
 const editEmployee = async (req) => {
   const { body: payload, files, user: userData } = req;
-
+console.log(payload)
   validateFields(payload, ["authId", "userId"]);
 
   const { workingDay, ...others } = payload || {};

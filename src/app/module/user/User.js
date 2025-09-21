@@ -53,6 +53,14 @@ const UserSchema = new Schema(
       type: ObjectId,
       ref: "User",
     },
+    designation:{
+      type:String,
+      required:true
+    },
+    address:{
+      type:String,
+      required:true
+    },
     employeeId: {
       type: String,
     },
