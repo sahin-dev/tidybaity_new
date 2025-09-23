@@ -54,22 +54,26 @@ const postTask = async (userData, payload) => {
       status.BAD_REQUEST,
       `No room found with ID: ${payload.roomId}`
     );
+
     let startDateTime = null
     if(payload.startDateTime){
       startDateTime = new Date(payload.startDateTime)
     }
   else {
-    startDateTime = parseDateTime(
+    startDateTime = new Date(
       `${payload.startDateStr} ${payload.startTimeStr}`
     )
 
   }
 
-
   const endDateTime = new Date(startDateTime.getTime() + (parseInt(payload.duration)* 60 * 1000));
   const dayOfWeek = startDateTime.toLocaleDateString("en-us", {
     weekday: "long",
   });
+
+
+  const startTimeStr = formateTime(startDateTime)
+
 
   const endDateStr = formateDate(endDateTime)
 
@@ -84,9 +88,9 @@ const postTask = async (userData, payload) => {
     room: payload.roomId,
     taskName: payload.taskName,
     startDateStr: payload.startDateStr,
-    startTimeStr: payload.startTimeStr,
+    startTimeStr: startTimeStr,
     endDateStr,
-    endTimeStr,
+    endTimeStr: endTimeStr,
     dayOfWeek: payload.dayOfWeek,
     startDateTime,
     endDateTime,
@@ -185,14 +189,54 @@ const getMyTask = async (userData, query) => {
   };
 };
 
+
 const getEmployeeSpecificTask = async (userData, query) => {
 
   const taskQuery = new QueryBuilder(
-    Task.find({ assignedTo: userData.userId,  startDateTime: { $gte: new Date().setUTCHours(0,0,0,0) }})
+    Task.find({ assignedTo: userData.userId,  startDateTime: { $gte: new Date().setUTCHours(0,0,0,0)}})
       .populate([
         {
           path: "assignedTo",
           select: "firstName lastName email profile_image workingDay",
+        },{
+          path:"room",
+          select:"name -_id",
+          populate: {
+      path: "house",                    // <-- populate the house reference
+      select: "name -_id",       // choose whatever fields you need
+          },
+        }
+      ])
+      .lean(),
+    query
+  )
+    .search(["taskName"])
+    .filter()
+    .sort()
+    .paginate()
+    .fields();
+
+  let [result, meta] = await Promise.all([
+    taskQuery.modelQuery,
+    taskQuery.countTotal(),
+  ]);
+
+  result = getDateWiseTask(result)
+
+  return {
+    meta,
+    result,
+  };
+};
+
+const getEmployeeSpecificCurrentTask = async (userData, query) => {
+
+  const taskQuery = new QueryBuilder(
+    Task.find({ assignedTo: userData.userId,  startDateTime: { $gte: new Date().setUTCHours(0,0,0,0), $lte: new Date().setUTCHours(23,59,59,999) }})
+      .populate([
+        {
+          path: "assignedTo",
+          select: "firstName lastName email profile_image workingDay offDay",
         },{
           path:"room",
           select:"name -_id",
@@ -625,6 +669,7 @@ const TaskService = {
   getTask,
   getMyTask,
   getEmployeeSpecificTask,
+  getEmployeeSpecificCurrentTask,
   getAllTask,
   updateTask,
   updateTaskOrGroceryStatus,

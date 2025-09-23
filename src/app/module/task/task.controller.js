@@ -44,6 +44,17 @@ const getEmployeeSpecificTask = catchAsync(async (req, res) => {
   });
 });
 
+
+const getEmployeeSpecificCurrentTask = catchAsync(async (req, res) => {
+  const result = await TaskService.getEmployeeSpecificCurrentTask(req.user, req.query);
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Task retrieved successfully",
+    data: result,
+  });
+});
+
 const getAllTask = catchAsync(async (req, res) => {
   const result = await TaskService.getAllTask(req.user, req.query);
   sendResponse(res, {
@@ -185,6 +196,7 @@ const TaskController = {
   getTask,
   getMyTask,
   getEmployeeSpecificTask,
+  getEmployeeSpecificCurrentTask,
   getAllTask,
   updateTask,
   updateTaskOrGroceryStatus,

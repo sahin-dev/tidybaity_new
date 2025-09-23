@@ -19,6 +19,11 @@ router
     TaskController.getEmployeeSpecificTask
   )
   .get(
+    "/get-employee-specific-current-task",
+    auth(config.auth_level.employee),
+    TaskController.getEmployeeSpecificCurrentTask
+  )
+  .get(
     "/get-all-task",
     auth(config.auth_level.user),
     TaskController.getAllTask

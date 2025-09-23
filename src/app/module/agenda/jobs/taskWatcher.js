@@ -25,6 +25,7 @@ const taskWatcher = async ()=> {
 
                         
                     const startDateTime = date
+                    console.log(date)
                     const startDateStr = formateDate(startDateTime)
                     const startTimeStr = formateTime(startDateTime)
 

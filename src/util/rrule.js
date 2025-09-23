@@ -1,14 +1,10 @@
+const { formateTime } = require("./formateDate");
 
 
 const getRRule = (freq,interval,days,months, startDateTime)=>{
     let rruleStr= null
-
-     const formatter = new Intl.DateTimeFormat('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-    });
-    let formattedDate = formatter.format(startDateTime)
+   
+    let formattedDate = formateTime(startDateTime)
 
     const [hour, minute] = formattedDate.split(":")
 
@@ -42,7 +38,7 @@ const getRRule = (freq,interval,days,months, startDateTime)=>{
        }
     }
 
-    return rruleStr+=`;BYHOUR=${hour};BYMINUTE=${minute}`
+    return rruleStr+=`;BYHOUR=${hour};BYMINUTE=${minute.split(" ")[0]}`
    
     
 }
