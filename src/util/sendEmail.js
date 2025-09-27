@@ -33,9 +33,14 @@ const sendEmail = async (options) => {
     subject,
     html,
   };
+  try{
+    await transporter.sendMail(mailOptions);
+  }catch(err){
+    console.log(err)
+  }
 
-  let sendInfo = await transporter.sendMail(mailOptions);
-  console.log(sendInfo)
+  
+  
 };
 
 module.exports = { sendEmail };
