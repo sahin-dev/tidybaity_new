@@ -21,6 +21,8 @@ const sendEmail = async (options) => {
     },
   });
 
+  console.log(transporter)
+
   const { email, subject, html } = options;
 
   const mailOptions = {
@@ -32,7 +34,8 @@ const sendEmail = async (options) => {
     html,
   };
 
-  await transporter.sendMail(mailOptions);
+  let sendInfo = await transporter.sendMail(mailOptions);
+  console.log(sendInfo)
 };
 
 module.exports = { sendEmail };
