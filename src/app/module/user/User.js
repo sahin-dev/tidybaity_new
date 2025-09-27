@@ -55,11 +55,11 @@ const UserSchema = new Schema(
     },
     designation:{
       type:String,
-      required:true
+      required:false
     },
     address:{
       type:String,
-      required:true
+      required:false
     },
     employeeId: {
       type: String,
