@@ -36,7 +36,7 @@ const config = {
     smtp_host: process.env.SMTP_HOST,
     smtp_port: process.env.SMTP_PORT,
     smtp_service: process.env.SMTP_SERVICE,
-    smtp_mail: process.env.SMTP_MAIL,
+    smtp_mail: process.env.smtp_mail,
     smtp_password: process.env.SMTP_PASSWORD,
     NAME: process.env.SERVICE_NAME,
   },

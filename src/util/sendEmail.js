@@ -11,7 +11,6 @@ const formattedDate = currentDate.toLocaleDateString("en-US", {
 
 const sendEmail = async (options) => {
 
-  console.log(config.smtp)
   const transporter = nodemailer.createTransport({
     host: config.smtp.smtp_host,
     service: config.smtp.smtp_service,
@@ -23,7 +22,7 @@ const sendEmail = async (options) => {
     },
   });
 
-  console.log(transporter)
+
 
   const { email, subject, html } = options;
 
@@ -35,13 +34,8 @@ const sendEmail = async (options) => {
     subject,
     html,
   };
-  try{
+ 
     await transporter.sendMail(mailOptions);
-  }catch(err){
-    console.log(err)
-  }
-
-  
   
 };
 
