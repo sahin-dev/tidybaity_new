@@ -10,6 +10,7 @@ const TaskRoutes = require("../module/task/task.routes");
 const WalletRoutes = require("../module/wallet/wallet.routes");
 const RecipeRoutes = require("../module/recipe/recipe.routes");
 const PaymentRoutes = require("../module/payment/payment.routes");
+const groceryRoutes = require("../module/grocery/grocery.route");
 
 const moduleRoutes = [
   {
@@ -52,6 +53,10 @@ const moduleRoutes = [
     path: "/payment",
     route: PaymentRoutes,
   },
+  {
+    path:'/groceries',
+    route:groceryRoutes
+  }
 ];
 
 moduleRoutes.forEach((route) => router.use(route.path, route.route));

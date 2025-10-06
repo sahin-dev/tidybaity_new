@@ -188,6 +188,7 @@ const RecipeService = {
   updateRecipe,
   deleteRecipe,
   updateRecipeFavorite,
+  getFavRecipeWithLike
 };
 
 module.exports = RecipeService;
