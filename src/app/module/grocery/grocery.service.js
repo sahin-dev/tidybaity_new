@@ -22,7 +22,7 @@ const searchGrocery  = async (query) => {
         searchResult.set(category, categoryItem)
     })
 
-    return Object.fromEntries(searchResult)
+    return groceryList
 }
 
 module.exports.groceryService  = {
