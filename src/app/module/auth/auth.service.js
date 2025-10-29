@@ -89,16 +89,25 @@ const registrationAccount = async (payload) => {
   };
 
   if (role === ENUM_USER_ROLE.ADMIN) await Admin.create(userData);
-  else await User.create(userData);
+  else  {
+    const user = await User.create(userData);
+    populateDefaultData(user._id)
+  }
 
   if (role !== ENUM_USER_ROLE.ADMIN)
     EmailHelpers.sendActivationEmail(email, data);
+
+ 
 
   return {
     isActive: false,
     message: "Account created successfully. Please check your email",
   };
 };
+
+const populateDefaultData = async (userId)=>{
+ 
+}
 
 const resendActivationCode = async (payload) => {
   const email = payload.email;

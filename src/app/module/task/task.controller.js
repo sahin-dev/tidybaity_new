@@ -191,6 +191,18 @@ const getNotifications = catchAsync(async (req, res) => {
   });
 });
 
+const getPreset = catchAsync(async (req, res) => {
+  const {room} = req.query
+  const presets = await TaskService.taskPresets(room)
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "presets retrieved successfully",
+    data: presets,
+  });
+})
+
 const TaskController = {
   postTask,
   getTask,
@@ -212,6 +224,8 @@ const TaskController = {
   updateGrocery,
   deleteGrocery,
   getNotifications,
+
+  getPreset
 };
 
 module.exports = TaskController;

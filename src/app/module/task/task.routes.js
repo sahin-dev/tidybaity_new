@@ -78,6 +78,11 @@ router
     auth(config.auth_level.employee),
     TaskController.getNotifications
   )
+  .get(
+    "/presets",
+    auth(config.auth_level.employee),
+    TaskController.getPreset
+  )
   .patch(
     "/update-grocery",
     auth(config.auth_level.user),

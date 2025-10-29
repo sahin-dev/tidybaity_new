@@ -1,0 +1,904 @@
+{
+  "PETS": [
+    {
+      "title": "Feed fish",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Feed and water pets",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Pick up dog poop",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Refill birdfeeder",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wash pet bowls",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Clean and refill litter box",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Wash litter box",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum pet bedding",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wash pet bed",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wash pet blankets",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wash pet toys",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean dog kennel",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean pet food container",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean fish tank",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Change water in fish tank",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Change fish tank filter",
+      "recurrence": "Monthly"
+    }
+  ],
+  "LAUNDRY": [
+    {
+      "title": "Wash and hang clothes",
+      "recurrence": "As needed"
+    },
+    {
+      "title": "Collate dirty laundry and sort into colors ready for washing",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Fold dry clothes, put away",
+      "recurrence": "As needed"
+    },
+    {
+      "title": "Iron clothes",
+      "recurrence": "As needed"
+    },
+    {
+      "title": "Place dirty clothing into the laundry basket",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Wipe down laundry appliances",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean dryer",
+      "recurrence": "After each use"
+    },
+    {
+      "title": "Clean washing machine",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Dust laundry area",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Organize storage",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Clean and organize laundry area",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wipe down light switches and doorknobs",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Mop floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Organize shelves",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Sweep cobwebs",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Vacuum floor",
+      "recurrence": "Weekly"
+    }
+  ],
+  "KITCHEN": [
+    {
+      "title": "Wash the dishes",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Wipe kitchen countertops and sink",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Wipe stovetop and burners",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Load, switch on and unload dishwasher",
+      "recurrence": "Daily/As needed"
+    },
+    {
+      "title": "Take out the trash",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Wipe down refrigerator (outside)",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe spots and marks off kitchen faucets",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe kitchen cabinets",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean microwave oven",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean toaster and empty crumbs",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Dispose of old or expired food",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Mop floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean refrigerator",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean oven",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean freezer",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Deep clean oven",
+      "recurrence": "Every 6 months"
+    },
+    {
+      "title": "Deep clean stovetop",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean stove hood",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wash or replace stove hood filters",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wash stovetop grates",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean the trash disposal",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Descale coffee maker",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Organize pantry and discard any expired or unused products",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Replace water filter",
+      "recurrence": "As needed/Monthly"
+    },
+    {
+      "title": "Refill dishwasher rinse aid/salt",
+      "recurrence": "As needed"
+    },
+    {
+      "title": "Refill paper towels",
+      "recurrence": "As needed"
+    },
+    {
+      "title": "Replace kitchen towels",
+      "recurrence": "As needed/Weekly"
+    },
+    {
+      "title": "Dust kitchen appliances",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean kitchen tiles",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean drawers and cabinets",
+      "recurrence": "Every 6 months"
+    },
+    {
+      "title": "Clean top of fridge",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Flush, clean and disinfect drains",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean and polish appliance surfaces",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean coffee maker",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean dishwasher",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean lighting appliance",
+      "recurrence": "Every 3 months"
+    }
+  ],
+  "HOUSE (OUTDOORS)": [
+    {
+      "title": "Pressure wash driveway and pathways",
+      "recurrence": "Every 6 months"
+    },
+    {
+      "title": "Pressure wash house and fence",
+      "recurrence": "Every 12 months"
+    },
+    {
+      "title": "Pressure wash pool deck",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Clean window sills",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean windows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean entrance doors",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Sweep porch",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Sweep cobwebs",
+      "recurrence": "Monthly"
+    }
+  ],
+  "GARDEN": [
+    {
+      "title": "Water plants",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Cut the grass",
+      "recurrence": "Weekly/As needed"
+    },
+    {
+      "title": "Sweep porch",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Remove leaves",
+      "recurrence": "Seasonally"
+    },
+    {
+      "title": "Fertilize plants",
+      "recurrence": "Seasonally"
+    },
+    {
+      "title": "Clean outdoor furniture",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean barbecue",
+      "recurrence": "After each use"
+    }
+  ],
+  "GARAGE": [
+    {
+      "title": "Sweep cobwebs",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Organize shelves",
+      "recurrence": "Every 6 months"
+    },
+    {
+      "title": "Wash car",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Vacuum car",
+      "recurrence": "Monthly"
+    }
+  ],
+  "ENTRANCE": [
+    {
+      "title": "Clean entrance carpet and floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Tidy up wardrobe",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean shoes",
+      "recurrence": "Weekly/As needed"
+    },
+    {
+      "title": "Mop floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Dust surfaces and furniture",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe down mirrors",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean window sills",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean windows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wipe down baseboards and door frames",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wipe down light switches and doorknobs",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean doors",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean lighting appliance",
+      "recurrence": "Every 3 months"
+    }
+  ],
+  "ENTIRE HOME": [
+    {
+      "title": "Dust surfaces and furniture",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Mop floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe down light switches and doorknobs",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Take out the trash",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Check and replace air fresheners",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean ceiling fans",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean radiators",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean the air vents",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Clean walls and ceiling",
+      "recurrence": "Every 6 months"
+    },
+    {
+      "title": "Clean windows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wash carpeting and rugs",
+      "recurrence": "Every 6 months"
+    },
+    {
+      "title": "Wash curtains",
+      "recurrence": "Every 6 months"
+    },
+    {
+      "title": "Water plants",
+      "recurrence": "Weekly/As needed"
+    },
+    {
+      "title": "Wipe down mirrors",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean and dust decorative items",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Polish wooden furniture",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Deep clean carpets and rugs",
+      "recurrence": "Every 12 months"
+    },
+    {
+      "title": "Deep clean furniture",
+      "recurrence": "Every 12 months"
+    },
+    {
+      "title": "Deep clean upholstery",
+      "recurrence": "Every 12 months"
+    },
+    {
+      "title": "Dust and clean electronics (TV, iPad, Computer, etc.)",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Launder throw blankets and cushion covers",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Organize shelves",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Declutter wardrobe",
+      "recurrence": "Every 3 months"
+    }
+  ],
+  "DRESSING ROOM": [
+    {
+      "title": "Declutter wardrobe",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Tidy up wardrobe",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Dust surfaces and furniture",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe down mirrors",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Organize shelves",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean window sills",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean windows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wipe down baseboards and door frames",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wipe down light switches and doorknobs",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean doors",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean lighting appliance",
+      "recurrence": "Every 3 months"
+    }
+  ],
+  "DINING ROOM": [
+    {
+      "title": "Wipe down table & chairs",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Dust surfaces and furniture",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Mop floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Organize drawers and cabinets",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean windows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean lighting appliance",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Clean doors",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean window sills",
+      "recurrence": "Monthly"
+    }
+  ],
+  "CHILD'S ROOM": [
+    {
+      "title": "Make the bed",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Put away toys and games",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Place dirty clothing into the laundry basket",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Dust surfaces and furniture",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Change bed sheets",
+      "recurrence": "Every 2 weeks"
+    },
+    {
+      "title": "Empty trash",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe down mirrors",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum mattress",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wash blankets/quilts",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Launder and air out pillows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Rotate and flip mattress",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Wipe down light switches and doorknobs",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean windows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Water plants",
+      "recurrence": "Weekly/As needed"
+    }
+  ],
+  "BEDROOM": [
+    {
+      "title": "Make the bed",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Tidy up wardrobe",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Dust surfaces and furniture",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Change bed sheets",
+      "recurrence": "Every 2 weeks"
+    },
+    {
+      "title": "Empty trash",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe down mirrors",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum mattress",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wash blankets/quilts",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Launder and air out pillows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Rotate and flip mattress",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Wipe down light switches and doorknobs",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean window sills",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean ceiling fans",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wash curtains",
+      "recurrence": "Every 6 months"
+    },
+    {
+      "title": "Organize drawers and cabinets",
+      "recurrence": "Every 3 months"
+    }
+  ],
+  "LIVING ROOM": [
+    {
+      "title": "Wipe down coffee table",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Dust surfaces and furniture",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe down entertainment appliances",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Dust and clean electronics (TV, iPad, Computer, etc.)",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean and dust decorative items",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Mop floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Organize shelves",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe down light switches and doorknobs",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Polish wooden furniture",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Launder throw blankets and cushion covers",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean under couch",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean windows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean and sweep the fireplace",
+      "recurrence": "Seasonally"
+    },
+    {
+      "title": "Deep clean upholstery",
+      "recurrence": "Every 6 months"
+    }
+  ],
+  "BATHROOM": [
+    {
+      "title": "Clean, scrub and disinfect toilet",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wipe down countertop and sink",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Wipe marks and spots off mirror and faucets",
+      "recurrence": "Daily"
+    },
+    {
+      "title": "Mop floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean and scrub bathtub",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean and scrub shower",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Wash towels",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Replace towels",
+      "recurrence": "Weekly/As needed"
+    },
+    {
+      "title": "Refill toilet paper",
+      "recurrence": "As needed"
+    },
+    {
+      "title": "Refill handwash soap",
+      "recurrence": "As needed"
+    },
+    {
+      "title": "Clean toothbrush holder",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Wash shower curtain",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Scrub grout",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean showerhead",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean bathroom vanities",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Clean bathroom tiles",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Flush, clean and disinfect drains",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Disinfect doorknobs and handles",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Clean the bathroom cabinets, drawers and shelves",
+      "recurrence": "Every 6 months"
+    },
+    {
+      "title": "Organize drawers and cabinets",
+      "recurrence": "Monthly"
+    }
+  ],
+  "OFFICE": [
+    {
+      "title": "Dust surfaces and furniture",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Vacuum floor",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Dust and clean electronics (TV, iPad, Computer, etc.)",
+      "recurrence": "Weekly"
+    },
+    {
+      "title": "Organize shelves",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Organize drawers and cabinets",
+      "recurrence": "Every 3 months"
+    },
+    {
+      "title": "Clean windows",
+      "recurrence": "Monthly"
+    },
+    {
+      "title": "Mop floor",
+      "recurrence": "Weekly"
+    }
+  ]
+}

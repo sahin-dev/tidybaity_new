@@ -79,7 +79,8 @@ const getMyRoom = async (userData, query) => {
     ...(query.houseId && { house: query.houseId }),
   };
 
-  const rooms = await Room.find(queryObj);
+  const rooms = await Room.find(queryObj, {}, { sort: { createdAt: -1 } });
+
 
   return {
     count: rooms.length,

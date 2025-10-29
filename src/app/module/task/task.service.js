@@ -19,6 +19,8 @@ const { formateDate, formateTime } = require("../../../util/formateDate");
 const { now } = require("mongoose");
 const getWeekStartEndDays = require("../../../helper/weekStartEnd");
 const parseDateTime = require("../../../util/parseDateTume");
+const fs = require('fs')
+const path = require('path')
 
 const postTask = async (userData, payload) => {
   validateFields(payload, [
@@ -664,6 +666,23 @@ cron.schedule("0 0 * * *", async () => {
   }
 });
 
+
+const taskPresets  = async (query) => {
+
+    const searchResult = new Map()
+
+    const taskList = JSON.parse(fs.readFileSync(path.join(__dirname,'household_tasks.json'),{encoding:'utf-8'}))
+
+    const roomList = Object.keys(taskList)
+
+    if(query){
+      return taskList[query]
+    }
+
+    return taskList
+}
+
+
 const TaskService = {
   postTask,
   getTask,
@@ -685,6 +704,8 @@ const TaskService = {
   getMyGrocery,
   updateGrocery,
   deleteGrocery,
+
+  taskPresets
 };
 
 module.exports = TaskService;
