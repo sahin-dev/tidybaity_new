@@ -6,6 +6,8 @@ const ApiError = require("../../../error/ApiError");
 const Auth = require("./Auth");
 const User = require("../user/User");
 const Admin = require("../admin/Admin");
+const House = require("../house/House");
+const Room = require("../Room/Room");
 const config = require("../../../config");
 const { jwtHelpers } = require("../../../helper/jwtHelpers");
 const { ENUM_USER_ROLE } = require("../../../util/enum");
@@ -14,9 +16,13 @@ const codeGenerator = require("../../../util/codeGenerator");
 const validateFields = require("../../../util/validateFields");
 const EmailHelpers = require("../../../util/emailHelpers");
 
+const path = require('path')
+
 const registrationAccount = async (payload) => {
   const { role, firstName, lastName, password, confirmPassword, email } =
     payload;
+
+    console.log(payload)
 
   validateFields(payload, [
     "password",
@@ -91,7 +97,7 @@ const registrationAccount = async (payload) => {
   if (role === ENUM_USER_ROLE.ADMIN) await Admin.create(userData);
   else  {
     const user = await User.create(userData);
-    populateDefaultData(user._id)
+    
   }
 
   if (role !== ENUM_USER_ROLE.ADMIN)
@@ -106,8 +112,42 @@ const registrationAccount = async (payload) => {
 };
 
 const populateDefaultData = async (userId)=>{
- 
-}
+  try {
+    if (!userId) return;
+
+    // create a default house for the user
+    const house = await House.create({ user: userId, name: "My House" });
+
+    // create 8 default rooms for the house
+    const roomNames = [
+      "Living Room",
+      "Kitchen",
+      "Bedroom",
+      "Bathroom",
+      "Dining Room",
+      "Guest Room",
+      "Pantry",
+      "Laundry Room",
+    ];
+
+    const rooms = roomNames.map((name) => {
+      const roomImageFileName = name.toLowerCase().split(" ").join("_").concat(".svg")
+      const imagePath = path.join("uploads", "default", "room",roomImageFileName)
+      return ({
+      user: userId,
+      house: house._id,
+      roomImage:imagePath,
+      name,
+    })
+    });
+
+    await Room.insertMany(rooms);
+
+    logger.info(`Default house and ${rooms.length} rooms created for user ${userId}`);
+  } catch (error) {
+    errorLogger.error("Error populating default data:", error);
+  }
+};
 
 const resendActivationCode = async (payload) => {
   const email = payload.email;
@@ -160,6 +200,7 @@ const activateAccount = async (payload) => {
       break;
     default:
       result = await User.findOne({ authId: auth._id }).lean();
+      populateDefaultData(result._id)
   }
 
   const tokenPayload = {
