@@ -99,9 +99,11 @@ const getSingleRoom = async (query) => {
 };
 
 const editSingleRoom = async (req) => {
+  try{
+    
   const { body: payload, user, files } = req;
   validateFields(payload, ["roomId"]);
-
+  
   const data = { ...payload };
   if (files && files.roomImage) data.roomImage = files.roomImage[0].path;
   const newData = deleteFalsyField(data);
@@ -116,6 +118,10 @@ const editSingleRoom = async (req) => {
 
   postNotification("Room Updated", "New data updated to room", user.userId);
   return updatedRoom;
+  }catch(err){
+    console.log(err)
+    throw err
+  }
 };
 
 const deleteSingleRoom = async (payload) => {
