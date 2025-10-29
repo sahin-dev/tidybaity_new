@@ -102,6 +102,7 @@ const editSingleRoom = async (req) => {
   try{
     
   const { body: payload, user, files } = req;
+  console.log(body)
   validateFields(payload, ["roomId"]);
   
   const data = { ...payload };
