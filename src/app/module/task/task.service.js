@@ -21,11 +21,12 @@ const getWeekStartEndDays = require("../../../helper/weekStartEnd");
 const parseDateTime = require("../../../util/parseDateTume");
 const fs = require('fs')
 const path = require('path')
+const {ObjectId} = require("mongodb")
 
 const postTask = async (userData, payload) => {
   validateFields(payload, [
     "assignedTo",
-    "roomId",
+    "roomIds",
     "taskName",
     "startDateStr",
     "startTimeStr",
@@ -35,14 +36,14 @@ const postTask = async (userData, payload) => {
 
   dateTimeValidator(payload.startDateStr, payload.startTimeStr);
   dateTimeValidator(payload.endDateStr, payload.endTimeStr);
-
+  console.log(payload)
   const [employee, room] = await Promise.all([
     User.findOne({
       _id: payload.assignedTo,
       employeeId: { $exists: true },
     }).lean(),
-    Room.findOne({
-      _id: payload.roomId,
+    Room.find({
+      _id: {$in:payload.roomIds.map(id => new ObjectId(String(id)))},
     }).lean(),
   ]);
 
@@ -51,6 +52,7 @@ const postTask = async (userData, payload) => {
       status.BAD_REQUEST,
       `No employee found with ID: ${payload.assignedTo}`
     );
+
   if (!room)
     throw new ApiError(
       status.BAD_REQUEST,
@@ -87,7 +89,7 @@ const postTask = async (userData, payload) => {
   const taskData = {
     user: userData.userId,
     assignedTo: payload.assignedTo,
-    room: payload.roomId,
+    // room: payload.roomId,
     taskName: payload.taskName,
     startDateStr: payload.startDateStr,
     startTimeStr: startTimeStr,
@@ -110,15 +112,24 @@ const postTask = async (userData, payload) => {
     "New Task",
     "You have been assigned a new task",
     payload.assignedTo
-  );
+  );  
 
-  const task = await Task.create(taskData);
-  
-  if(payload.recurrence === TaskRecurrence.RECURRENT){
-    RecurringTaskService.createRecurringTask(task._id, payload)
-  }
+  //foreach room create task
+  const createdTask = payload.roomIds.map(async roomId => {
 
-  return task;
+    taskData.room = roomId
+    const task = await Task.create(taskData);
+
+    if(payload.recurrence === TaskRecurrence.RECURRENT){
+
+      RecurringTaskService.createRecurringTask(task._id, payload)
+    }
+
+    return task
+
+  })
+
+  return await Promise.all(createdTask);
 };
 
 
