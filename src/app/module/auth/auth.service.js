@@ -386,6 +386,9 @@ const changePassword = async (userData, payload) => {
       status.BAD_REQUEST,
       "Password and confirm password do not match"
     );
+    if(newPassword === newPassword){
+      throw new ApiError(status.BAD_REQUEST, "already use this password previously")
+    }
 
   const isUserExist = await Auth.isAuthExist(email);
 
@@ -452,7 +455,7 @@ const trialActivationForNewUser = async (authId) => {
     { authId: authId },
     {
       firstLogin: now,
-      trialExpires: new Date(now.getTime() + 5 * 24 * 60 * 60 * 1000), // 5 days from now,
+      trialExpires: new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000), // 7 days from now,
     },
     { new: true, runValidators: true }
   );

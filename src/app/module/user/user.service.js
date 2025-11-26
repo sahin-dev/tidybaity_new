@@ -105,7 +105,6 @@ const addEmployee = async (req) => {
     "CPRExpDate",
     "passportNumber",
     "passportExpDate",
-    "note",
     "dutyTime",
     "breakTimeStart",
     "breakTimeEnd",

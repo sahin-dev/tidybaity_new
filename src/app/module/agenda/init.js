@@ -4,23 +4,18 @@ const config = require("../../../config");
 
 
 class JobScheduler {
-
+    agenda = null
     constructor(){
-        this.agenda = null
-
+        
         try{
             this.init()
-            this.agenda.on('ready', () => {
-                this.registerJobs()
-            });
-            
         }catch(err){
             throw err
         }
         
     }
 
-    init () {
+     init () {
         try{
             this.agenda = new Agenda({
                 db: { address: config.database_url, collection: "agendaJobs" }
@@ -28,25 +23,13 @@ class JobScheduler {
 
             console.log(this.agenda ? "Agenda initialized": "Agenda initialization failed");
 
-            this.agenda.on("start", (job) => {
-                console.log(`[Agenda] Job started: ${job.attrs.name}`);
+           
+
+            this.agenda.on('ready', () => {
+                this.registerJobs()
+               
             });
 
-            this.agenda.on("success", (job) => {
-                console.log(`[Agenda] Job finished successfully: ${job.attrs.name}`);
-            });
-
-            this.agenda.on("fail", (err, job) => {
-                console.error(
-                `[Agenda] Job failed: ${job.attrs.name}, Error: ${err.message}`
-                );
-            });
-
-            this.agenda.on("complete", (job) => {
-                console.log(`[Agenda] Job completed (success/fail): ${job.attrs.name}`);
-            });
-
-     
         }catch(err){
             console.log("Error initializing agenda: ", err.message);
             throw err
@@ -54,9 +37,9 @@ class JobScheduler {
         
     } 
 
-    start(){
+    async start(){
         if(this.agenda){
-            this.agenda.start();
+            await this.agenda.start();
             console.log("Agenda started");
         }
         else {
@@ -76,9 +59,11 @@ class JobScheduler {
 
     registerJobs(){
         let jobs = require("./jobs");
-
+        this.agenda.cancel({ name: { $in: Object.keys(jobs) } });
         Object.keys(jobs).forEach(jobKey => {
 
+             
+  
             let  jobDetails = jobs[jobKey];
             this.agenda.define(jobKey, jobDetails.job);
 
@@ -86,50 +71,11 @@ class JobScheduler {
 
             if(jobDetails.interval) {
 
-                this.every(jobKey,jobDetails.interval, jobDetails.data || null);
-
-            }else if (jobDetails.when) {
-
-                this.schedule(jobKey, jobDetails.when, jobDetails.data || null);
-
-            }else {
-
-                this.run(jobKey, jobDetails.data || null);
+                this.agenda.every(jobDetails.interval,jobKey);
             }
 
             console.log(`Agenda job registered: ${jobKey}`);
         })
-    }
-
-    schedule(jobName, when, data = {}, options = {}){
-
-        if(this.agenda){
-            this.agenda.schedule(when, jobName, data, options);
-            console.log(`Agenda job scheduled: ${jobName} at ${when}`);
-        }
-        else {
-            throw new Error("Agenda not initialized");
-        }
-    }
-
-    every(jobName, interval, data = {}, options = {}){
-        if(this.agenda){
-            this.agenda.every(interval, jobName, data, options);
-            console.log(`Agenda job set to run every ${interval}: ${jobName}`);
-        }   
-        else {
-            throw new Error("Agenda not initialized");
-        }
-    }
-    
-    run(jobName, data, options = {}){
-        if(this.agenda){
-            this.agenda.now(jobName, data, options);
-            console.log(`Agenda job added: ${jobName}`);
-        }
-        else {
-            throw new Error("Agenda not initialized");
-        }   
     }
 
  }

@@ -8,24 +8,29 @@ const getWeekStartEndDays = require("../../../../helper/weekStartEnd")
 
 
 const taskWatcher = async ()=> {
+    console.log("task running....")
     const rTasks = await RecurringTask.find({})
+
 
     rTasks.forEach(async rTask => {
         let currentDate = new Date()
+
+
         if(currentDate >= new Date(rTask.next)){
             
              try {
                
                 let { end} = getWeekStartEndDays()
-               
+            
                 const payload = await Task.findById(rTask.task)
+
                 let calculatedNextDates = RRule.fromString(rTask.recurrenceRule).between(payload.startDateTime,end, true,)
+                let dateCount = calculatedNextDates.length
+                console.log(calculatedNextDates)
 
                 calculatedNextDates.forEach(async (date) => {
 
-                        
                     const startDateTime = date
-                    console.log(date)
                     const startDateStr = formateDate(startDateTime)
                     const startTimeStr = formateTime(startDateTime)
 
@@ -33,12 +38,12 @@ const taskWatcher = async ()=> {
                     const taskData = {
                         userId: payload.user,
                         assignedTo: payload.assignedTo,
-                        roomId: payload.room,
+                        roomIds: [payload.room],
                         duration:payload.duration,
                         taskName: payload.taskName,
                         startDateStr,
-                        startTimeStr,
-                        startDateTime,
+                        startTimeStr: payload.startTimeStr,
+                        endTimeStr:payload.endTimeStr,
                         recurrence:TaskRecurrence.ONE_TIME,
                         ...(payload.taskDetails && { taskDetails: payload.taskDetails }),
                         ...(payload.additionalMessage && {
@@ -58,8 +63,8 @@ const taskWatcher = async ()=> {
 
                 
                 //Update recurrent time for the task
-               
-                await RecurringTask.findByIdAndUpdate(rTask._id,{next:new Date(end.getTime() + 24 * 60 * 60 * 1000).setUTCHours(0,0,0,0), previous:new Date()})
+                console.log("update etask next date")
+                await RecurringTask.findByIdAndUpdate(rTask._id,{next:new Date(RRule.fromString(payload.recurrenceRule).after(calculatedNextDates[dateCount-1]).setUTCHours(0,0,0,0)), previous:new Date()})
    
             }catch(err){
                 console.log("Failed task watcher",err)

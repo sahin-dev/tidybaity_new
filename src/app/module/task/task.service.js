@@ -16,9 +16,7 @@ const Notification = require("../notification/Notification");
 const GroceryCategory = require("../grocery/GroceryCategory");
 const RecurringTaskService = require("./RecurringTask/recurringTask.service");
 const { formateDate, formateTime } = require("../../../util/formateDate");
-const { now } = require("mongoose");
 const getWeekStartEndDays = require("../../../helper/weekStartEnd");
-const parseDateTime = require("../../../util/parseDateTume");
 const fs = require('fs')
 const path = require('path')
 const {ObjectId} = require("mongodb")
@@ -30,13 +28,13 @@ const postTask = async (userData, payload) => {
     "taskName",
     "startDateStr",
     "startTimeStr",
-    "duration"
+    "endTimeStr"
   ]);
 
 
   dateTimeValidator(payload.startDateStr, payload.startTimeStr);
   dateTimeValidator(payload.endDateStr, payload.endTimeStr);
-  console.log(payload)
+  
   const [employee, room] = await Promise.all([
     User.findOne({
       _id: payload.assignedTo,
@@ -67,10 +65,11 @@ const postTask = async (userData, payload) => {
     startDateTime = new Date(
       `${payload.startDateStr} ${payload.startTimeStr}`
     )
-
+  
   }
 
-  const endDateTime = new Date(startDateTime.getTime() + (parseInt(payload.duration)* 60 * 1000));
+  const endDateTime = new Date(`${payload.startDateStr} ${payload.endTimeStr}`);
+
   const dayOfWeek = startDateTime.toLocaleDateString("en-us", {
     weekday: "long",
   });
@@ -98,7 +97,6 @@ const postTask = async (userData, payload) => {
     dayOfWeek: payload.dayOfWeek,
     startDateTime,
     endDateTime,
-    duration:payload.duration,
     dayOfWeek,
     ...(payload.recurrence && { recurrence: payload.recurrence }),
     ...(payload.taskDetails && { taskDetails: payload.taskDetails }),
@@ -121,6 +119,7 @@ const postTask = async (userData, payload) => {
     const task = await Task.create(taskData);
 
     if(payload.recurrence === TaskRecurrence.RECURRENT){
+      let currentDate = new Date(Date.now())
 
       RecurringTaskService.createRecurringTask(task._id, payload)
     }
@@ -151,6 +150,48 @@ const getTask = async (userData, query) => {
 const getMyTask = async (userData, query) => {
 
   const {start, end} = getWeekStartEndDays()
+
+  if (query.status){
+  //   result = result.filter( task => task.recurrence === TaskRecurrence.RECURRENT)
+    
+    const taskQuery = new QueryBuilder(
+      Task.find({ user: userData.userId, status:query.status, startDateTime:{$gte:new Date().setUTCHours(0,0,0,0), $lte:new Date().setUTCHours(23,59,59,999)} })
+        .populate([
+          {
+            path: "assignedTo",
+            select: "firstName lastName email profile_image workingDay jobType",
+          },{
+            path:"room",
+            select:"name",
+            populate: {
+        path: "house",                    // <-- populate the house reference
+        select: "name",       // choose whatever fields you need
+            },
+          }
+        ])
+        .lean(),
+      query
+    )
+      .search(["taskName"])
+      .filter()
+      .sort()
+      .paginate()
+      .fields();
+
+    let [result, meta] = await Promise.all([
+      taskQuery.modelQuery,
+      taskQuery.countTotal(),
+    ]);
+    result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+     return {
+      meta,
+      result
+  };
+  }
+  
+
+    // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+  
   
 
   const taskQuery = new QueryBuilder(
@@ -182,17 +223,9 @@ const getMyTask = async (userData, query) => {
     taskQuery.countTotal(),
   ]);
 
-
-
-  if (query.status === "pending"){
-    result = result.filter( task => task.recurrence === TaskRecurrence.RECURRENT)
-     return {
-    meta,
-    result
-  };
-  }else {
-    result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
-  }
+  result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+  
+  
   result = getDateWiseTask(result)
 
 
@@ -680,15 +713,16 @@ cron.schedule("0 0 * * *", async () => {
 
 const taskPresets  = async (query) => {
 
+
     const searchResult = new Map()
 
     const taskList = JSON.parse(fs.readFileSync(path.join(__dirname,'household_tasks.json'),{encoding:'utf-8'}))
 
     const roomList = Object.keys(taskList)
 
-    if(query){
-      return taskList[query]
-    }
+    // if(query){
+    //   return taskList[query]
+    // }
 
     return taskList
 }

@@ -11,29 +11,37 @@ const parseDateTime = require("../../../../util/parseDateTume")
 const createRecurringTask  = async (taskId,payload)=>{
 
   
-  const startDateTime = parseDateTime(
-    `${payload.startDateStr} ${payload.startTimeStr}`
+  const startDateTime = new Date(
+    `${payload.startDateStr} ${payload.starTimeStr}`
   );
-
+  console.log(payload)
 
 
   if(payload.recurrence === TaskRecurrence.RECURRENT){
-    validateFields(payload, ["freq", "interval", "days", 'months'])
-    const {freq, interval, days, months} = payload
-    let recurrenceRule = getRRule(freq, interval, days, months,startDateTime)
-    console.log(recurrenceRule)
+
+    let recurrenceRule
+
+    if(payload.rrule){
+
+      recurrenceRule = payload.rrule
+      
+    }else {
+      validateFields(payload, ["freq", "interval", "days", 'months'])
+      const {freq, interval, days, months} = payload
+       recurrenceRule = getRRule(freq, interval, days, months,payload.starTimeStr)
+    }
     
+    
+  
 
-  await Task.findOneAndUpdate({_id:taskId}, {recurrenceRule, recurrenceStr:RRule.fromString(recurrenceRule).toText()})
+    await Task.findOneAndUpdate({_id:taskId}, {recurrenceRule, recurrenceStr:recurrenceRule})
 
-
-    return await RecurringTask.create({task:taskId, recurrenceRule:recurrenceRule,next:Date.now()})
+    console.log(new Date(Date.now()))
+    await RecurringTask.create({task:taskId, recurrenceRule:recurrenceRule,next:new Date()})
   }
 
 }
 
- const recurringTaskService = {
+ module.exports = {
     createRecurringTask
 }
-
-module.exports = recurringTaskService

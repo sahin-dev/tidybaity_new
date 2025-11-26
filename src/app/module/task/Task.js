@@ -72,7 +72,7 @@ const TaskSchema = new Schema(
     },
     duration:{
       type:Number,
-      required:true
+      required:false
     },
     
     dayOfWeek: {

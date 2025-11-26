@@ -32,7 +32,7 @@ const BudgetSchema = new Schema(
     },
     currency: {
       type: String,
-      required: true,
+      default:"BHD"
     },
     amount: {
       type: Number,

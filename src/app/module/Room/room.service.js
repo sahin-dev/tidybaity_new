@@ -5,6 +5,7 @@ const House = require("../house/House");
 const ApiError = require("../../../error/ApiError");
 const postNotification = require("../../../util/postNotification");
 const deleteFalsyField = require("../../../util/deleteFalsyField");
+const Task = require("../task/Task");
 
 const postHouse = async (userData, payload) => {
   validateFields(payload, ["name"]);
@@ -102,7 +103,7 @@ const editSingleRoom = async (req) => {
   try{
     
   const { body: payload, user, files } = req;
-  console.log(payload)
+  
   validateFields(payload, ["roomId"]);
   
   const data = { ...payload };
@@ -118,9 +119,11 @@ const editSingleRoom = async (req) => {
     throw new ApiError(status.NOT_FOUND, "Room not found");
 
   postNotification("Room Updated", "New data updated to room", user.userId);
+
   return updatedRoom;
+
   }catch(err){
-    console.log(err)
+    
     throw err
   }
 };
@@ -132,6 +135,8 @@ const deleteSingleRoom = async (payload) => {
 
   if (!result.deletedCount)
     throw new ApiError(status.NOT_FOUND, "Room not found");
+
+  await Task.deleteMany({room:payload.roomId})
 
   return result;
 };

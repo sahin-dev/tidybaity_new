@@ -10,10 +10,11 @@ const QueryBuilder = require("../../../builder/queryBuilder");
 const postBudget = async (req) => {
   const { body: payload, files, user } = req;
 
+  console.log(payload)
+
   validateFields(payload, [
     "category",
     "budgetDateStr",
-    "currency",
     "amount",
     "budgetImage",
   ]);
@@ -97,8 +98,8 @@ const updateBudget = async (userData, payload) => {
 
   const updateData = {
     ...(payload.category && { category: payload.category }),
-    ...(payload.currency && { currency: payload.currency }),
     ...(payload.amount && { amount: payload.amount }),
+    ...(payload.budgetImage && { budgetImage: payload.budgetImage }),
   };
 
   const updatedBudget = await Budget.findByIdAndUpdate(
