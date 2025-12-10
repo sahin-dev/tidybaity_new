@@ -62,8 +62,8 @@ const registrationAccount = async (payload) => {
   const user = await Auth.findOne({ email });
   if (user) {
     const message = user.isActive
-      ? "Account active. Please Login"
-      : "Already have an account. Please activate";
+      ? "Account already exist with this email! Please login to your account"
+      : "Account already exist with this email! Please activate";
 
     if (!user.isActive) {
       user.activationCode = activationCode;

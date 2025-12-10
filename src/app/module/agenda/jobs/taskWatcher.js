@@ -26,7 +26,7 @@ const taskWatcher = async ()=> {
 
                 let calculatedNextDates = RRule.fromString(rTask.recurrenceRule).between(payload.startDateTime,end, true,)
                 let dateCount = calculatedNextDates.length
-                console.log(calculatedNextDates)
+  
 
                 calculatedNextDates.forEach(async (date) => {
 
