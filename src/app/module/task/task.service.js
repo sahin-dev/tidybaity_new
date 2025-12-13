@@ -182,7 +182,7 @@ const getMyTask = async (userData, query) => {
       taskQuery.modelQuery,
       taskQuery.countTotal(),
     ]);
-    result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+    // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
      return {
       meta,
       result
@@ -221,7 +221,7 @@ const getMyTask = async (userData, query) => {
     taskQuery.countTotal(),
   ]);
 
-  result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+  // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
   
   
   result = getDateWiseTask(result)
