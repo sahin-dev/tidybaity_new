@@ -81,6 +81,20 @@ const getSingleEmployee = catchAsync(async (req, res) => {
   });
 });
 
+
+const getUserSubscriptionData = catchAsync(async (req, res) => {
+
+  const {userId} = req.user
+  const result = await UserService.getUserSubscriptionData(userId)
+
+  sendResponse(res, {
+    statusCode:200,
+    success:true,
+    message:"User subscription data found!",
+    data:result
+  })
+})
+
 const UserController = {
   deleteMyAccount,
   getProfile,
@@ -90,6 +104,7 @@ const UserController = {
   deleteEmployee,
   getMyEmployee,
   getSingleEmployee,
+  getUserSubscriptionData
 };
 
 module.exports = { UserController };

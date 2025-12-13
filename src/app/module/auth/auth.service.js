@@ -32,8 +32,7 @@ const registrationAccount = async (payload) => {
     "lastName",
   ]);
 
-  const { code: activationCode, expiredAt: activationCodeExpire } =
-    codeGenerator(3);
+ 
   const authData = {
     role,
     firstName,
@@ -43,13 +42,7 @@ const registrationAccount = async (payload) => {
     activationCode,
     activationCodeExpire,
   };
-  const data = {
-    user: `${firstName} ${lastName}`,
-    activationCode,
-    activationCodeExpire: Math.round(
-      (activationCodeExpire - Date.now()) / (60 * 1000)
-    ),
-  };
+  
 
   if (!Object.values(ENUM_USER_ROLE).includes(role))
     throw new ApiError(status.BAD_REQUEST, "Invalid role");
@@ -61,18 +54,8 @@ const registrationAccount = async (payload) => {
 
   const user = await Auth.findOne({ email });
   if (user) {
-    const message = user.isActive
-      ? "Account already exist with this email! Please login to your account"
-      : "Account already exist with this email! Please activate";
-
-    if (!user.isActive) {
-      user.activationCode = activationCode;
-      user.activationCodeExpire = activationCodeExpire;
-      await user.save();
-
-      EmailHelpers.sendOtpResendEmail(email, data);
-    }
-
+    const message =  "Account already exist with this email! Please login to your account"
+    
     return {
       isActive: user.isActive,
       message,
@@ -172,6 +155,7 @@ const resendActivationCode = async (payload) => {
 };
 
 const activateAccount = async (payload) => {
+  console.log(payload)
   const { activationCode, email } = payload;
 
   const auth = await Auth.findOne({ email });
@@ -234,11 +218,30 @@ const loginAccount = async (payload) => {
 
   if (!auth) throw new ApiError(status.NOT_FOUND, "User does not exist");
 
-  if (!auth.isActive)
-    throw new ApiError(
-      status.BAD_REQUEST,
-      "Please activate your account then try to login"
-    );
+  
+  if (!auth.isActive) {
+    const { code: activationCode, expiredAt: activationCodeExpire } = codeGenerator(3);
+    const data = {
+      user: `${auth.firstName} ${auth.lastName}`,
+      activationCode,
+      activationCodeExpire: Math.round(
+        (activationCodeExpire - Date.now()) / (60 * 1000)
+      ),
+    };
+
+    auth.activationCode = activationCode;
+    auth.activationCodeExpire = activationCodeExpire;
+    await auth.save();
+
+    EmailHelpers.sendOtpResendEmail(email, data);
+
+    return {
+      statusCode: status.BAD_REQUEST,
+      isActive:false,
+      message:"Please activate your account.Check your email for otp."
+    }
+
+  }
 
   if (auth.isBlocked)
     throw new ApiError(status.FORBIDDEN, "You are blocked. Contact support");
@@ -259,17 +262,21 @@ const loginAccount = async (payload) => {
       result = await User.findOne({ authId: auth._id }).populate("authId");
   }
 
-  if (
-    auth.role === ENUM_USER_ROLE.USER &&
-    !result.isSubscribed &&
-    result.trialExpires &&
-    result.trialExpires < new Date()
-  ) {
-    throw new ApiError(
-      status.FORBIDDEN,
-      "Trial period expired. Please subscribe"
-    );
-  }
+  // if (
+  //   auth.role === ENUM_USER_ROLE.USER &&
+  //   !result.isSubscribed &&
+  //   result.trialExpires &&
+  //   result.trialExpires < new Date()
+  // ) {
+    
+  //   return {
+  //     statusCode: status.FORBIDDEN,
+  //     isSubscribed:result.isSubscribed,
+  //     trialExpired:result.trialExpires,
+  //     trialExpiresAt:result.trialExpires,
+  //     message:"Your trial or Subscription is finished. Renew or buy a subscription to continue."
+  //   }
+  // }
 
   if (auth.role === ENUM_USER_ROLE.USER && !result.firstLogin)
     await trialActivationForNewUser(auth._id);

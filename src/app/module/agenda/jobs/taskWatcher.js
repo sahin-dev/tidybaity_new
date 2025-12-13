@@ -23,8 +23,9 @@ const taskWatcher = async ()=> {
                 let { end} = getWeekStartEndDays()
             
                 const payload = await Task.findById(rTask.task)
-
+                console.log(payload.startDateTime)
                 let calculatedNextDates = RRule.fromString(rTask.recurrenceRule).between(payload.startDateTime,end, true,)
+              
                 let dateCount = calculatedNextDates.length
   
 
@@ -63,8 +64,10 @@ const taskWatcher = async ()=> {
 
                 
                 //Update recurrent time for the task
-                console.log("update etask next date")
-                await RecurringTask.findByIdAndUpdate(rTask._id,{next:new Date(RRule.fromString(payload.recurrenceRule).after(calculatedNextDates[dateCount-1]).setUTCHours(0,0,0,0)), previous:new Date()})
+                console.log("update re_task next date")
+
+                if(calculatedNextDates.length > 0)
+                    await RecurringTask.findByIdAndUpdate(rTask._id,{next:new Date(RRule.fromString(payload.recurrenceRule).after(calculatedNextDates[dateCount-1]).setUTCHours(0,0,0,0)), previous:new Date()})
    
             }catch(err){
                 console.log("Failed task watcher",err)

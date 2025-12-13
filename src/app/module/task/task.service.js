@@ -82,9 +82,6 @@ const postTask = async (userData, payload) => {
 
   const endTimeStr = formateTime(endDateTime)
 
-
-
-
   const taskData = {
     user: userData.userId,
     assignedTo: payload.assignedTo,

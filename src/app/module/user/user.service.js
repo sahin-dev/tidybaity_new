@@ -293,6 +293,19 @@ const updateSubscription = async (userData, payload) => {
 //   }
 // });
 
+const getUserSubscriptionData = async (userId)=> {
+  const user = await User.findById(userId)
+  if(!user){
+    throw new ApiError(status.NOT_FOUND, "user not found")
+  }
+
+  return {
+    isSubscribed:user.isSubscribed,
+    trialExpiresAt:user.trialExpires,
+    isTrialExpired: user.trialExpires < new Date(Date.now())
+  }
+}
+
 const UserService = {
   getProfile,
   deleteMyAccount,
@@ -302,6 +315,7 @@ const UserService = {
   deleteEmployee,
   getMyEmployee,
   getSingleEmployee,
+  getUserSubscriptionData
 };
 
 module.exports = { UserService };

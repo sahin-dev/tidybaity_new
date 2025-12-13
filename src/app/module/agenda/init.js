@@ -23,8 +23,6 @@ class JobScheduler {
 
             console.log(this.agenda ? "Agenda initialized": "Agenda initialization failed");
 
-           
-
             this.agenda.on('ready', () => {
                 this.registerJobs()
                
@@ -62,8 +60,6 @@ class JobScheduler {
         this.agenda.cancel({ name: { $in: Object.keys(jobs) } });
         Object.keys(jobs).forEach(jobKey => {
 
-             
-  
             let  jobDetails = jobs[jobKey];
             this.agenda.define(jobKey, jobDetails.job);
 

@@ -45,6 +45,10 @@ router
     "/get-single-employee",
     auth(config.auth_level.user),
     UserController.getSingleEmployee
-  );
+  )
+  .get("/subscription_status", 
+    auth(config.auth_level.user),
+    UserController.getUserSubscriptionData
+  )
 
 module.exports = router;

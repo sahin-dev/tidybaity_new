@@ -38,17 +38,31 @@ const loginAccount = catchAsync(async (req, res) => {
   const result = await AuthService.loginAccount(req.body);
   const { refreshToken } = result;
 
-  const cookieOptions = {
-    secure: config.env === "production",
-    httpOnly: true,
-  };
-  res.cookie("refreshToken", refreshToken, cookieOptions);
-  sendResponse(res, {
-    statusCode: 200,
-    success: true,
-    message: "Log in successful",
-    data: result,
-  });
+  if(refreshToken){
+     const cookieOptions = {
+      secure: config.env === "production",
+      httpOnly: true,
+    };
+    res.cookie("refreshToken", refreshToken, cookieOptions);
+  }
+
+  if(result.statusCode){
+    sendResponse(res, {
+      statusCode: result.statusCode,
+      success: false,
+      data: result,
+    });
+  }else{
+    
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Log in successful",
+      data: result,
+    });
+  }
+
+
 });
 
 const changePassword = catchAsync(async (req, res) => {

@@ -67,6 +67,8 @@ AuthSchema.statics.isAuthExist = async function (email) {
   return await this.findOne(
     { email },
     {
+      firstName:1,
+      lastName:1,
       name: 1,
       email: 1,
       password: 1,
