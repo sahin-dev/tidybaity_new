@@ -22,6 +22,9 @@ const path = require('path')
 const {ObjectId} = require("mongodb")
 
 const postTask = async (userData, payload) => {
+
+  console.log(payload)
+
   validateFields(payload, [
     "assignedTo",
     "roomIds",
@@ -152,7 +155,7 @@ const getMyTask = async (userData, query) => {
   //   result = result.filter( task => task.recurrence === TaskRecurrence.RECURRENT)
     
     const taskQuery = new QueryBuilder(
-      Task.find({ user: userData.userId, status:query.status, startDateTime:{$gte:new Date().setUTCHours(0,0,0,0), $lte:new Date().setUTCHours(23,59,59,999)} })
+      Task.find({ user: userData.userId, status:query.status })
         .populate([
           {
             path: "assignedTo",
@@ -189,8 +192,6 @@ const getMyTask = async (userData, query) => {
 
     // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
   
-  
-
   const taskQuery = new QueryBuilder(
     Task.find({ user: userData.userId, startDateTime:{$gte:start, $lte:end} })
       .populate([

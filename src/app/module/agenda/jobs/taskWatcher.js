@@ -60,9 +60,6 @@ const taskWatcher = async ()=> {
 
                 })
                 
-                
-
-                
                 //Update recurrent time for the task
                 console.log("update re_task next date")
 
