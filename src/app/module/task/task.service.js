@@ -193,7 +193,7 @@ const getMyTask = async (userData, query) => {
     // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
   
   const taskQuery = new QueryBuilder(
-    Task.find({ user: userData.userId, startDateTime:{$gte:start, $lte:end} })
+    Task.find({ user: userData.userId })
       .populate([
         {
           path: "assignedTo",
