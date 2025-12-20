@@ -93,8 +93,8 @@ const registrationAccount = async (payload) => {
 }
   
 
-  if (role !== ENUM_USER_ROLE.ADMIN)
-    EmailHelpers.sendActivationEmail(email, data);
+  // if (role !== ENUM_USER_ROLE.ADMIN)
+  //   EmailHelpers.sendActivationEmail(email, data);
 
  
 
