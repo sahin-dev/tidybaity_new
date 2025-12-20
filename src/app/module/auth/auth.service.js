@@ -51,6 +51,7 @@ const registrationAccount = async (payload) => {
     );
 
   const user = await Auth.findOne({ email });
+
   if (user) {
     const message =  "Account already exist with this email! Please login to your account"
     
@@ -81,8 +82,8 @@ const registrationAccount = async (payload) => {
     
   }
 
-  if (role !== ENUM_USER_ROLE.ADMIN)
-    EmailHelpers.sendActivationEmail(email, data);
+  // if (role !== ENUM_USER_ROLE.ADMIN)
+  //   EmailHelpers.sendActivationEmail(email, data);
 
  
 
@@ -218,6 +219,7 @@ const loginAccount = async (payload) => {
 
   
   if (!auth.isActive) {
+
     const { code: activationCode, expiredAt: activationCodeExpire } = codeGenerator(3);
     const data = {
       user: `${auth.firstName} ${auth.lastName}`,
