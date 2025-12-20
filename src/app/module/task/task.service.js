@@ -68,6 +68,8 @@ const postTask = async (userData, payload) => {
     startDateTime = new Date(
       `${payload.startDateStr} ${payload.startTimeStr}`
     )
+
+    console.log(startDateTime)
   
   }
 
@@ -155,7 +157,7 @@ const getMyTask = async (userData, query) => {
   //   result = result.filter( task => task.recurrence === TaskRecurrence.RECURRENT)
     
     const taskQuery = new QueryBuilder(
-      Task.find({ user: userData.userId, status:query.status })
+      Task.find({ user: userData.userId, status:query.status, startDateTime:{$gte:start, $lte:end}})
         .populate([
           {
             path: "assignedTo",
@@ -182,7 +184,7 @@ const getMyTask = async (userData, query) => {
       taskQuery.modelQuery,
       taskQuery.countTotal(),
     ]);
-    // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+    result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
      return {
       meta,
       result
@@ -193,7 +195,7 @@ const getMyTask = async (userData, query) => {
     // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
   
   const taskQuery = new QueryBuilder(
-    Task.find({ user: userData.userId })
+    Task.find({ user: userData.userId , startDateTime:{$gte:start, $lte:end}})
       .populate([
         {
           path: "assignedTo",
@@ -221,7 +223,7 @@ const getMyTask = async (userData, query) => {
     taskQuery.countTotal(),
   ]);
 
-  // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+  result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
   
   
   result = getDateWiseTask(result)

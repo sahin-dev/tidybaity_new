@@ -39,8 +39,6 @@ const registrationAccount = async (payload) => {
     lastName,
     email,
     password,
-    activationCode,
-    activationCodeExpire,
   };
   
 

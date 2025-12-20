@@ -20,12 +20,11 @@ const taskWatcher = async ()=> {
             
              try {
                
-                let { end} = getWeekStartEndDays()
+                let {start,  end} = getWeekStartEndDays()
             
                 const payload = await Task.findById(rTask.task)
-                console.log(payload.startDateTime)
+               
                 let calculatedNextDates = RRule.fromString(rTask.recurrenceRule).between(payload.startDateTime,end, true,)
-              
                 let dateCount = calculatedNextDates.length
   
 
