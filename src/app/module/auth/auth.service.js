@@ -88,8 +88,6 @@ const registrationAccount = async (payload) => {
     activationCodeExpire: Math.round(
       (activationCodeExpire - Date.now()) / (60 * 1000)
     ),
-    
-    
   }
   EmailHelpers.sendActivationEmail(email, data);
 }
