@@ -80,10 +80,23 @@ const registrationAccount = async (payload) => {
   else  {
     const user = await User.create(userData);
     
+  const { code: activationCode, expiredAt: activationCodeExpire } =
+    codeGenerator(3);
+  const data = {
+    user: `${user.firstName} ${user.lastName}`,
+    activationCode,
+    activationCodeExpire: Math.round(
+      (activationCodeExpire - Date.now()) / (60 * 1000)
+    ),
+    
+    
   }
+  EmailHelpers.sendActivationEmail(email, data);
+}
+  
 
-  // if (role !== ENUM_USER_ROLE.ADMIN)
-  //   EmailHelpers.sendActivationEmail(email, data);
+  if (role !== ENUM_USER_ROLE.ADMIN)
+    EmailHelpers.sendActivationEmail(email, data);
 
  
 
