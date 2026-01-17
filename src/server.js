@@ -9,7 +9,8 @@ async function main() {
     await connectDB();
     logger.info(`✅ DB Connected Successfully at ${new Date().toLocaleString()}`);
     JobScheduler.start()
-    app.listen(Number(config.port), config.base_url, () => {
+    // app.listen(Number(config.port), config.base_url, () => {
+    app.listen(Number(config.port), () => {
       logger.info(`☑️  App listening on http://${config.base_url}:${config.port}`);
     });
 

@@ -35,6 +35,7 @@ const activateAccount = catchAsync(async (req, res) => {
 });
 
 const loginAccount = catchAsync(async (req, res) => {
+  console.log(req.body)
   const result = await AuthService.loginAccount(req.body);
   const { refreshToken } = result;
 

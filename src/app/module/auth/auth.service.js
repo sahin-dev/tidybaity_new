@@ -19,10 +19,9 @@ const EmailHelpers = require("../../../util/emailHelpers");
 const path = require('path')
 
 const registrationAccount = async (payload) => {
-  const { role, firstName, lastName, password, confirmPassword, email } =
-    payload;
 
-    console.log(payload)
+  const { role, firstName, lastName, password, confirmPassword, email } = payload;
+
 
   validateFields(payload, [
     "password",
@@ -89,6 +88,9 @@ const registrationAccount = async (payload) => {
       (activationCodeExpire - Date.now()) / (60 * 1000)
     ),
   }
+  auth.activationCode = activationCode;
+  auth.activationCodeExpire = activationCodeExpire;
+  await auth.save();
   EmailHelpers.sendActivationEmail(email, data);
 }
   
