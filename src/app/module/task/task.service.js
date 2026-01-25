@@ -53,12 +53,17 @@ const postTask = async (userData, payload) => {
       status.BAD_REQUEST,
       `No employee found with ID: ${payload.assignedTo}`
     );
+  
+  if (checkEmployeeAvailability()){
+    throw new ApiError(status.BAD_REQUEST, "The employee is on the weekend break")
+  }
 
   if (!room)
     throw new ApiError(
       status.BAD_REQUEST,
       `No room found with ID: ${payload.roomId}`
     );
+
 
     let startDateTime = null
     if(payload.startDateTime){
@@ -132,6 +137,13 @@ const postTask = async (userData, payload) => {
 
   return await Promise.all(createdTask);
 };
+
+const checkEmployeeAvailability =  (offday, taskdate)=> {
+  const taskDay = new Date(taskdate).toLocaleDateString("en-US", {weekday:"long"})
+  
+  return !(taskDay === offday)
+
+}
 
 
 const getTask = async (userData, query) => {

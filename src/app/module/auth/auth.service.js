@@ -224,12 +224,16 @@ const activateAccount = async (payload) => {
 };
 
 const loginAccount = async (payload) => {
-  const { email, password } = payload;
+  const { email, password, role } = payload;
+
 
   const auth = await Auth.isAuthExist(email);
 
   if (!auth) throw new ApiError(status.NOT_FOUND, "User does not exist");
 
+  if ( role && role !== auth.role){
+    throw new ApiError(status.BAD_REQUEST, "Sorry, you were supposed to select the wrong role.");
+  }
   
   if (!auth.isActive) {
 
