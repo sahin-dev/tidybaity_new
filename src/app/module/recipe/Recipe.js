@@ -16,6 +16,19 @@ const RecipeSchema = new Schema(
       type: String,
       required: true,
     },
+    file:{
+      type:String,
+      required:false
+    },
+    url:{
+      type:String,
+      required:false
+    },
+    source:{
+      type: String,
+      enum :["custom", "website", "file"],
+      default:"custom"
+    },
     cookingTime: {
       type: String,
       required: true,

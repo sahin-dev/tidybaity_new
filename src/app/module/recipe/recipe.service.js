@@ -9,6 +9,8 @@ const FavRecipe = require("./FavoriteRecipe");
 const postRecipe = async (req) => {
   const { user, body, files } = req || {};
 
+  console.log(body)
+
   validateFields(files, ["recipeImage"]);
   validateFields(body, [
     "recipeName",
@@ -18,6 +20,16 @@ const postRecipe = async (req) => {
     "steps",
     "tags",
   ]);
+console.log(files)
+  let source = "custom"
+  if(body.url){
+    source = "website"
+  }else if (files.recipe){
+    source = "file"
+  }else{
+    throw new ApiError(status.BAD_REQUEST, "url or recipe file not defined");
+  }
+
 
   const recipeData = {
     user: user.userId,
@@ -28,6 +40,9 @@ const postRecipe = async (req) => {
     ingredients: convertToArray(body.ingredients),
     steps: convertToArray(body.steps),
     tags: convertToArray(body.tags),
+    url : body.url ?? "",
+    file : files.recipe ? files.recipe[0].path : "",
+    source
   };
 
   const recipe = await Recipe.create(recipeData);
@@ -107,6 +122,9 @@ const updateRecipe = async (req) => {
     ...(body.ingredients && { ingredients: convertToArray(body.ingredients) }),
     ...(body.steps && { steps: convertToArray(body.steps) }),
     ...(body.tags && { tags: convertToArray(body.tags) }),
+    ...(body.source && {source : body.source}),
+    ...(body.url && {url : body.url})
+
   };
 
   const updatedRecipe = await Recipe.findOneAndUpdate(

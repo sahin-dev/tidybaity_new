@@ -54,7 +54,7 @@ const postTask = async (userData, payload) => {
       `No employee found with ID: ${payload.assignedTo}`
     );
   
-  if (checkEmployeeAvailability()){
+  if (!checkEmployeeAvailability()){
     throw new ApiError(status.BAD_REQUEST, "The employee is on the weekend break")
   }
 
@@ -166,10 +166,11 @@ const getMyTask = async (userData, query) => {
   const {start, end} = getWeekStartEndDays()
 
   if (query.status){
-  //   result = result.filter( task => task.recurrence === TaskRecurrence.RECURRENT)
+    // result = result.filter( task => task.recurrence === TaskRecurrence.RECURRENT)
+    //startDateTime:{$gte:start, $lte:end}
     
     const taskQuery = new QueryBuilder(
-      Task.find({ user: userData.userId, status:query.status, startDateTime:{$gte:start, $lte:end}})
+      Task.find({ user: userData.userId, ...(query.recurrence && {recurrence:query.recurrence}), status:query.status})
         .populate([
           {
             path: "assignedTo",
@@ -196,7 +197,7 @@ const getMyTask = async (userData, query) => {
       taskQuery.modelQuery,
       taskQuery.countTotal(),
     ]);
-    result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+    // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
      return {
       meta,
       result
@@ -204,10 +205,10 @@ const getMyTask = async (userData, query) => {
   }
   
 
-    // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
-  
+  // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+  //startDateTime:{$gte:start, $lte:end}
   const taskQuery = new QueryBuilder(
-    Task.find({ user: userData.userId , startDateTime:{$gte:start, $lte:end}})
+    Task.find({ user: userData.userId })
       .populate([
         {
           path: "assignedTo",
@@ -217,7 +218,7 @@ const getMyTask = async (userData, query) => {
           select:"name",
           populate: {
       path: "house",                    // <-- populate the house reference
-      select: "name",       // choose whatever fields you need
+      select: "name",       // choose whatever fields you need 
           },
         }
       ])
@@ -235,10 +236,10 @@ const getMyTask = async (userData, query) => {
     taskQuery.countTotal(),
   ]);
 
-  result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+  // result = result.filter( task => task.recurrence === TaskRecurrence.ONE_TIME)
+  console.log(result)
   
-  
-  result = getDateWiseTask(result)
+  // result = getDateWiseTask(result)
 
 
   return {

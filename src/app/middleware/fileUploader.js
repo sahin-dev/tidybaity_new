@@ -7,6 +7,7 @@ const allowedMimeTypes = [
   "image/jpg",
   "image/webp",
   "image/svg+xml",
+  "application/pdf"
 ];
 
 const isValidFileType = (mimetype) => allowedMimeTypes.includes(mimetype);
@@ -50,6 +51,7 @@ const uploadFile = () => {
       "roomImage",
       // "budgetImage",
       "recipeImage",
+      "recipe"
     ];
 
     // Allow requests without files (when there's no fieldname)
@@ -72,6 +74,7 @@ const uploadFile = () => {
     { name: "roomImage", maxCount: 1 },
     // { name: "budgetImage", maxCount: 1 },
     { name: "recipeImage", maxCount: 1 },
+    {name :"recipe", maxCount:1}
   ]);
 
   return upload;
