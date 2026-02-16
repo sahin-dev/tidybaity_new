@@ -226,13 +226,12 @@ const activateAccount = async (payload) => {
 const loginAccount = async (payload) => {
   const { email, password, role } = payload;
 
-
   const auth = await Auth.isAuthExist(email);
 
   if (!auth) throw new ApiError(status.NOT_FOUND, "User does not exist");
 
   if ( role && role !== auth.role){
-    throw new ApiError(status.BAD_REQUEST, "Sorry, you were supposed to select the wrong role.");
+    throw new ApiError(status.BAD_REQUEST, "Sorry, you selected the wrong role.");
   }
   
   if (!auth.isActive) {
@@ -279,21 +278,21 @@ const loginAccount = async (payload) => {
       result = await User.findOne({ authId: auth._id }).populate("authId");
   }
 
-  // if (
-  //   auth.role === ENUM_USER_ROLE.USER &&
-  //   !result.isSubscribed &&
-  //   result.trialExpires &&
-  //   result.trialExpires < new Date()
-  // ) {
+  if (
+    auth.role === ENUM_USER_ROLE.USER &&
+    !result.isSubscribed &&
+    result.trialExpires &&
+    result.trialExpires < new Date()
+  ) {
     
-  //   return {
-  //     statusCode: status.FORBIDDEN,
-  //     isSubscribed:result.isSubscribed,
-  //     trialExpired:result.trialExpires,
-  //     trialExpiresAt:result.trialExpires,
-  //     message:"Your trial or Subscription is finished. Renew or buy a subscription to continue."
-  //   }
-  // }
+    return {
+      statusCode: status.FORBIDDEN,
+      isSubscribed:result.isSubscribed,
+      trialExpired:result.trialExpires,
+      trialExpiresAt:result.trialExpires,
+      message:"Your trial or Subscription is finished. Renew or buy a subscription to continue."
+    }
+  }
 
   if (auth.role === ENUM_USER_ROLE.USER && !result.firstLogin)
     await trialActivationForNewUser(auth._id);
