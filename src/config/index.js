@@ -58,6 +58,11 @@ const config = {
     client_id: process.env.CLIENT_ID,
     client_secret: process.env.CLIENT_SECRET,
   },
+  googlePlay: {
+    clientEmail: process.env.GOOGLE_PLAY_CLIENT_EMAIL,
+    privateKey: process.env.GOOGLE_PLAY_PRIVATE_KEY,
+    packageName: process.env.GOOGLE_PLAY_PACKAGE_NAME,
+  },
 };
 
 // Validate configuration

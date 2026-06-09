@@ -278,20 +278,21 @@ const loginAccount = async (payload) => {
       result = await User.findOne({ authId: auth._id }).populate("authId");
   }
 
+  const isTrialActive = result.trialExpires && new Date(result.trialExpires) > new Date();
+  const isSubscriptionActive = result.isSubscribed && (!result.subscriptionExpires || new Date(result.subscriptionExpires) > new Date());
+
   if (
     auth.role === ENUM_USER_ROLE.USER &&
-    !result.isSubscribed &&
-    result.trialExpires &&
-    result.trialExpires < new Date()
+    !isTrialActive &&
+    !isSubscriptionActive
   ) {
-    
     return {
       statusCode: status.FORBIDDEN,
-      isSubscribed:result.isSubscribed,
-      trialExpired:result.trialExpires,
-      trialExpiresAt:result.trialExpires,
-      message:"Your trial or Subscription is finished. Renew or buy a subscription to continue."
-    }
+      isSubscribed: result.isSubscribed,
+      trialExpired: result.trialExpires,
+      trialExpiresAt: result.trialExpires,
+      message: "Your trial or Subscription is finished. Renew or buy a subscription to continue.",
+    };
   }
 
   if (auth.role === ENUM_USER_ROLE.USER && !result.firstLogin)
@@ -409,7 +410,7 @@ const changePassword = async (userData, payload) => {
       status.BAD_REQUEST,
       "Password and confirm password do not match"
     );
-    if(newPassword === newPassword){
+    if(newPassword === oldPassword){
       throw new ApiError(status.BAD_REQUEST, "already use this password previously")
     }
 
@@ -473,12 +474,13 @@ const updateFieldsWithCron = async (check) => {
 
 const trialActivationForNewUser = async (authId) => {
   const now = new Date();
+  const trialPeriod = 7 * 24 * 60 * 60 * 1000
 
   const updateUser = await User.findOneAndUpdate(
     { authId: authId },
     {
       firstLogin: now,
-      trialExpires: new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000), // 7 days from now,
+      trialExpires: new Date(now.getTime() + trialPeriod), // 7 days from now,
     },
     { new: true, runValidators: true }
   );

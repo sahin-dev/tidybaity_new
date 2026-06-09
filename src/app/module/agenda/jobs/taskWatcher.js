@@ -7,8 +7,6 @@ const { formateDate, formateTime } = require("../../../../util/formateDate")
 const getWeekStartEndDays = require("../../../../helper/weekStartEnd")
 
 const taskWatcher = async () => {
-    console.log("task running....")
-
     const rTasks = await RecurringTask.find({})
 
     for (const rTask of rTasks) {
@@ -22,17 +20,21 @@ const taskWatcher = async () => {
             const payload = await Task.findById(rTask.task)
 
             if (!payload) {
-                console.log("data not found, skipping recurring task:", rTask.task)
                 continue
             }
 
          
             const rule = RRule.fromString(rTask.recurrenceRule)
+            const startDateOnly = new Date(payload.startDateTime)
+            startDateOnly.setUTCHours(0, 0, 0, 0)
+            
             const calculatedNextDates = rule.between(
-                payload.startDateTime,
+                startDateOnly,
                 end,
                 true
             )
+
+            
 
             for (const date of calculatedNextDates) {
                 const taskData = {

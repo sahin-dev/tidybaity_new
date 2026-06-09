@@ -12,6 +12,20 @@ router
     "/checkout-subscription",
     auth(config.auth_level.user),
     PaymentController.postCheckoutForSubscription
+  )
+  .post(
+    "/google-play/verify-subscription",
+    auth(config.auth_level.user),
+    PaymentController.verifyGooglePlaySubscription
+  )
+  .post(
+    "/google-play/verify-product",
+    auth(config.auth_level.user),
+    PaymentController.verifyGooglePlayProduct
+  )
+  .post(
+    "/google-play/webhook",
+    PaymentController.handleGooglePlayWebhook
   );
 
 module.exports = router;

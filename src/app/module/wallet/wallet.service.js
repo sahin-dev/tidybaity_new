@@ -209,52 +209,52 @@ const getBudgetCategory = async () => {
     {
       name: "Travel",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299118/Travel_kacb8h.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552883/icons8-traveler-50_1_dsspwe.png",
     },
     {
       name: "Investments",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299118/Investment_u6yhxm.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552883/icons8-receive-dollar-50_1_h07ybt.png",
     },
     {
       name: "Housing",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299118/house_fqgtbk.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552883/icons8-city-buildings-30_1_lc5cgs.png",
     },
     {
       name: "Life & Entertainment",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299118/Entertainment_lbnfng.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552883/icons8-film-reel-50_1_ruzuos.png",
     },
     {
       name: "Vehicle",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299118/Vehicle_jbh5hc.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552884/icons8-minibus-50_1_x7gqm9.png",
     },
     {
       name: "Financial Expense",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299118/expenses_ixx4ai.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552884/icons8-card-payment-50_1_tp9bpe.png",
     },
     {
       name: "Communication",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299118/Communication_c5ehzn.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552884/icons8-people-working-together-50_1_st1teb.png",
     },
     {
       name: "Food and Drinks",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299118/food_dnoods.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552883/icons8-wine-bar-50_1_h0oshu.png",
     },
     {
       name: "Shopping",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299119/shopping_np9s7x.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552884/icons8-shopping-bag-50_1_ijuihu.png",
     },
     {
       name: "Transportation",
       image:
-        "https://res.cloudinary.com/dsmqrbppz/image/upload/v1740299119/transportation_sp0va8.png",
+        "https://res.cloudinary.com/dkfvvufsa/image/upload/v1780552884/icons8-minibus-50_1_x7gqm9.png",
     },
   ];
 };

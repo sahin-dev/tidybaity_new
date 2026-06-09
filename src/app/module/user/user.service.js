@@ -57,15 +57,17 @@ const getProfile = async (userData) => {
   if (!result || !auth) throw new ApiError(status.NOT_FOUND, "User not found");
   if (auth.isBlocked)
     throw new ApiError(status.FORBIDDEN, "You are blocked. Contact support");
+  const isTrialActive = result.trialExpires && new Date(result.trialExpires) > new Date();
+  const isSubscriptionActive = result.isSubscribed && (!result.subscriptionExpires || new Date(result.subscriptionExpires) > new Date());
+
   if (
     auth.role === ENUM_USER_ROLE.USER &&
-    !result.isSubscribed &&
-    result.trialExpires &&
-    result.trialExpires < new Date()
+    !isTrialActive &&
+    !isSubscriptionActive
   ) {
     throw new ApiError(
       status.FORBIDDEN,
-      "Trial period expired. Please subscribe"
+      "Trial period expired or subscription finished. Please subscribe"
     );
   }
 

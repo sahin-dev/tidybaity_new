@@ -26,8 +26,6 @@ console.log(files)
     source = "website"
   }else if (files.recipe){
     source = "file"
-  }else{
-    throw new ApiError(status.BAD_REQUEST, "url or recipe file not defined");
   }
 
 

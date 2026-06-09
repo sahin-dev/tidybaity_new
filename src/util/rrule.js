@@ -16,24 +16,24 @@ const getRRule = (freq,interval,days,months, startTimeStr)=>{
     else if (freq === 'WEEKLY'){
        rruleStr= `FREQ=${freq};INTERVAL=${interval}`
 
-       if(days){
+       if(days && days.length > 0){
             rruleStr+=`;BYDAY=${days.join(',')}`
        }
     }
     else if (freq === 'MONTHLY'){
         rruleStr=`FREQ=${freq};INTERVAL=${interval}`
 
-        if(days){
+        if(days && days.length > 0){
             rruleStr+=`;BYDAY=${days.join(',')}`
        }
     }
 
-    else if (ferq === "YEARLY"){
+    else if (freq === "YEARLY"){
         rruleStr=`FREQ=${freq};INTERVAL=${interval}`
-        if(days){
+        if(days && days.length > 0){
             rruleStr+=`;BYDAY=${days.join(',')}`
        }
-       if(months){
+       if(months && months.length > 0){
         rruleStr+=`;BYMONTH=${months.join(',')}`
        }
     }

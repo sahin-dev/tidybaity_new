@@ -44,7 +44,7 @@ const UserSchema = new Schema(
       type: Boolean,
     },
     subscriptionExpires: {
-      type: Boolean,
+      type: Date,
     },
 
     /* employee only fields -----------*/
