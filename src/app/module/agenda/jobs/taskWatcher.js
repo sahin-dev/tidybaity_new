@@ -69,7 +69,7 @@ const taskWatcher = async () => {
                 })
             }
         } catch (err) {
-            console.error("Failed task watcher for task:", rTask._id, err)
+            
         }
     }
 }

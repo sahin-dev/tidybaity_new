@@ -24,10 +24,7 @@ const paymentSchema = new Schema(
       enum: ["paypal", "stripe", "google_play"],
       default: "paypal",
     },
-    checkout_session_id: {
-      type: String,
-      sparse: true,
-    },
+    
     purchaseToken: {
       type: String,
       sparse: true,

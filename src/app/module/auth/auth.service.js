@@ -277,26 +277,13 @@ const loginAccount = async (payload) => {
     default:
       result = await User.findOne({ authId: auth._id }).populate("authId");
   }
+  
+  if (auth.role === ENUM_USER_ROLE.USER && !result.firstLogin)
+    await trialActivationForNewUser(auth._id);
 
   const isTrialActive = result.trialExpires && new Date(result.trialExpires) > new Date();
   const isSubscriptionActive = result.isSubscribed && (!result.subscriptionExpires || new Date(result.subscriptionExpires) > new Date());
-
-  if (
-    auth.role === ENUM_USER_ROLE.USER &&
-    !isTrialActive &&
-    !isSubscriptionActive
-  ) {
-    return {
-      statusCode: status.FORBIDDEN,
-      isSubscribed: result.isSubscribed,
-      trialExpired: result.trialExpires,
-      trialExpiresAt: result.trialExpires,
-      message: "Your trial or Subscription is finished. Renew or buy a subscription to continue.",
-    };
-  }
-
-  if (auth.role === ENUM_USER_ROLE.USER && !result.firstLogin)
-    await trialActivationForNewUser(auth._id);
+    
 
   const tokenPayload = {
     authId: auth._id,
@@ -316,6 +303,23 @@ const loginAccount = async (payload) => {
     config.jwt.refresh_secret,
     config.jwt.refresh_expires_in
   );
+
+  if (
+    auth.role === ENUM_USER_ROLE.USER &&
+    !isTrialActive &&
+    !isSubscriptionActive
+  ) {
+    return {
+      statusCode: status.FORBIDDEN,
+      isSubscribed: result.isSubscribed,
+      trialExpired: result.trialExpires,
+      trialExpiresAt: result.trialExpires,
+      token: accessToken,
+      message: "Your trial or Subscription is finished. Renew or buy a subscription to continue.",
+    };
+  }
+
+
 
   return {
     accessToken,

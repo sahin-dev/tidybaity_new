@@ -20,6 +20,7 @@ const globalErrorHandler = (error, req, res, next) => {
   let message = error?.message || "Something went wrong!";
   let errorMessages = createErrorMessage(message);
 
+
   // Error type handlers
   const errorHandlers = {
     ValidationError: () => {

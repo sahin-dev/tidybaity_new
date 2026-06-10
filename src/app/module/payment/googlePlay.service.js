@@ -8,7 +8,7 @@ const validateFields = require("../../../util/validateFields");
 const { logger, errorLogger } = require("../../../shared/logger");
 
 // Helper to initialize Google Play Publisher Client
-const getAndroidPublisherClient = () => {
+const getAndroidPublisherClient = async () => {
   const { clientEmail, privateKey } = config.googlePlay || {};
 
   if (!clientEmail || !privateKey) {
@@ -19,14 +19,25 @@ const getAndroidPublisherClient = () => {
   }
 
   // Format private key correctly in case newlines were escaped
-  const formattedPrivateKey = privateKey.replace(/\\n/g, "\n");
+  const formattedPrivateKey = privateKey;
 
-  const auth = new google.auth.JWT(
+  console.log("Initializing Google Play Publisher Client with config:", {
     clientEmail,
-    null,
-    formattedPrivateKey,
-    ["https://www.googleapis.com/auth/androidpublisher"]
+    privateKey: formattedPrivateKey,
+  });
+
+  const auth = new google.auth.JWT({
+    email:clientEmail,
+    key:formattedPrivateKey,
+    scopes:["https://www.googleapis.com/auth/androidpublisher"]}
   );
+
+  try {
+    const tokens = await auth.authorize();
+    console.log("TOKEN:", tokens);
+  } catch (err) {
+    console.error(err);
+  }
 
   return google.androidpublisher({
     version: "v3",
@@ -51,7 +62,7 @@ const verifySubscriptionPurchase = async (userData, payload) => {
     );
   }
 
-  const client = getAndroidPublisherClient();
+  const client = await getAndroidPublisherClient();
   let response;
 
   try {
@@ -134,7 +145,7 @@ const verifyProductPurchase = async (userData, payload) => {
     );
   }
 
-  const client = getAndroidPublisherClient();
+  const client = await getAndroidPublisherClient();
   let response;
 
   try {
@@ -253,7 +264,7 @@ const handleGooglePlayWebhook = async (payload) => {
   }
 
   // Get current status directly from Google Play API to be sure we have the latest state
-  const client = getAndroidPublisherClient();
+  const client = await getAndroidPublisherClient();
   let googleResponse;
 
   try {

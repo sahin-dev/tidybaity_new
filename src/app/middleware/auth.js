@@ -1,9 +1,10 @@
 const config = require("../../config");
 const ApiError = require("../../error/ApiError");
-const httpStatus = require("http-status");
+const {status} = require("http-status");
 const { jwtHelpers } = require("../../helper/jwtHelpers");
 const { ENUM_USER_ROLE } = require("../../util/enum");
 const Auth = require("../module/auth/Auth");
+const User = require("../module/user/User");
 
 const auth =
   (roles, isAccessible = true) =>
@@ -15,7 +16,7 @@ const auth =
 
       if (!tokenWithBearer)
         throw new ApiError(
-          httpStatus.UNAUTHORIZED,
+          status.UNAUTHORIZED,
           "You are not authorized for this role"
         );
 
@@ -32,16 +33,31 @@ const auth =
             Object.values(ENUM_USER_ROLE).includes(verifyUser.role) &&
           !isExist
         ) {
-          throw new ApiError(httpStatus.UNAUTHORIZED, "You are not authorized");
+          throw new ApiError(status.UNAUTHORIZED, "You are not authorized");
         }
+
 
         if (roles.length && !roles.includes(verifyUser.role))
           throw new ApiError(
-            httpStatus.FORBIDDEN,
+            status.FORBIDDEN,
             "Access Forbidden: You do not have permission to perform this action"
           );
 
-        next();
+          const user = await User.findOne({ authId: verifyUser.authId });
+          if (user && user.isBlocked) {
+            throw new ApiError(
+              status.UNAUTHORIZED,
+              "Your account has been blocked. Please contact support for assistance."
+            );
+          }
+          if(user && user.trialExpires && new Date(user.trialExpires) < new Date() && !user.isSubscribed){
+            throw new ApiError(
+              status.UNAUTHORIZED,
+              "Your trial period has expired or subscription has expired. Please subscribe to continue using the service."
+            );
+          }
+
+       return  next();
       }
     } catch (error) {
       next(error);
