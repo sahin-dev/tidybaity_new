@@ -23,6 +23,7 @@ router
     ManageController.addPrivacyPolicy
   )
   .get("/get-privacy-policy", ManageController.getPrivacyPolicy)
+  .get("/public-privacy-policy", ManageController.getPublicPrivacyPolicy)
   .delete(
     "/delete-privacy-policy",
     auth(config.auth_level.employee),

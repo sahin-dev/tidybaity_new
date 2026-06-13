@@ -64,6 +64,11 @@ const getPrivacyPolicy = async () => {
   return await PrivacyPolicy.findOne();
 };
 
+const getPublicPrivacyPolicy = async () => {
+  const privacy = await PrivacyPolicy.findOne();
+  return privacy.description;
+};
+
 const deletePrivacyPolicy = async (query) => {
   const { id } = query;
 
@@ -166,6 +171,7 @@ const deleteContactUs = async (query) => {
 const ManageService = {
   addPrivacyPolicy,
   getPrivacyPolicy,
+  getPublicPrivacyPolicy,
   deletePrivacyPolicy,
   addTermsConditions,
   getTermsConditions,

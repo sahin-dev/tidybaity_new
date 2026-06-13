@@ -15,6 +15,7 @@ const { logger, errorLogger } = require("../../../shared/logger");
 const codeGenerator = require("../../../util/codeGenerator");
 const validateFields = require("../../../util/validateFields");
 const EmailHelpers = require("../../../util/emailHelpers");
+const Subscription = require("../payment/subscription.model");
 
 const path = require('path')
 
@@ -31,7 +32,7 @@ const registrationAccount = async (payload) => {
     "lastName",
   ]);
 
- 
+
   const authData = {
     role,
     firstName,
@@ -39,7 +40,7 @@ const registrationAccount = async (payload) => {
     email,
     password,
   };
-  
+
 
   if (!Object.values(ENUM_USER_ROLE).includes(role))
     throw new ApiError(status.BAD_REQUEST, "Invalid role");
@@ -52,8 +53,8 @@ const registrationAccount = async (payload) => {
   const user = await Auth.findOne({ email });
 
   if (user) {
-    const message =  "Account already exist with this email! Please login to your account"
-    
+    const message = "Account already exist with this email! Please login to your account"
+
     return {
       isActive: user.isActive,
       message,
@@ -76,29 +77,29 @@ const registrationAccount = async (payload) => {
   };
 
   if (role === ENUM_USER_ROLE.ADMIN) await Admin.create(userData);
-  else  {
+  else {
     const user = await User.create(userData);
-    
-  const { code: activationCode, expiredAt: activationCodeExpire } =
-    codeGenerator(3);
-  const data = {
-    user: `${user.firstName} ${user.lastName}`,
-    activationCode,
-    activationCodeExpire: Math.round(
-      (activationCodeExpire - Date.now()) / (60 * 1000)
-    ),
+
+    const { code: activationCode, expiredAt: activationCodeExpire } =
+      codeGenerator(3);
+    const data = {
+      user: `${user.firstName} ${user.lastName}`,
+      activationCode,
+      activationCodeExpire: Math.round(
+        (activationCodeExpire - Date.now()) / (60 * 1000)
+      ),
+    }
+    auth.activationCode = activationCode;
+    auth.activationCodeExpire = activationCodeExpire;
+    await auth.save();
+    EmailHelpers.sendActivationEmail(email, data);
   }
-  auth.activationCode = activationCode;
-  auth.activationCodeExpire = activationCodeExpire;
-  await auth.save();
-  EmailHelpers.sendActivationEmail(email, data);
-}
-  
+
 
   // if (role !== ENUM_USER_ROLE.ADMIN)
   //   EmailHelpers.sendActivationEmail(email, data);
 
- 
+
 
   return {
     isActive: false,
@@ -106,7 +107,7 @@ const registrationAccount = async (payload) => {
   };
 };
 
-const populateDefaultData = async (userId)=>{
+const populateDefaultData = async (userId) => {
   try {
     if (!userId) return;
 
@@ -127,13 +128,13 @@ const populateDefaultData = async (userId)=>{
 
     const rooms = roomNames.map((name) => {
       const roomImageFileName = name.toLowerCase().split(" ").join("_").concat(".svg")
-      const imagePath = path.join("uploads", "default", "room",roomImageFileName)
+      const imagePath = path.join("uploads", "default", "room", roomImageFileName)
       return ({
-      user: userId,
-      house: house._id,
-      roomImage:imagePath,
-      name,
-    })
+        user: userId,
+        house: house._id,
+        roomImage: imagePath,
+        name,
+      })
     });
 
     await Room.insertMany(rooms);
@@ -230,10 +231,10 @@ const loginAccount = async (payload) => {
 
   if (!auth) throw new ApiError(status.NOT_FOUND, "User does not exist");
 
-  if ( role && role !== auth.role){
+  if (role && role !== auth.role) {
     throw new ApiError(status.BAD_REQUEST, "Sorry, you selected the wrong role.");
   }
-  
+
   if (!auth.isActive) {
 
     const { code: activationCode, expiredAt: activationCodeExpire } = codeGenerator(3);
@@ -253,8 +254,8 @@ const loginAccount = async (payload) => {
 
     return {
       statusCode: status.BAD_REQUEST,
-      isActive:false,
-      message:"Please activate your account.Check your email for otp."
+      isActive: false,
+      message: "Please activate your account.Check your email for otp."
     }
 
   }
@@ -277,13 +278,9 @@ const loginAccount = async (payload) => {
     default:
       result = await User.findOne({ authId: auth._id }).populate("authId");
   }
-  
-  if (auth.role === ENUM_USER_ROLE.USER && !result.firstLogin)
-    await trialActivationForNewUser(auth._id);
 
-  const isTrialActive = result.trialExpires && new Date(result.trialExpires) > new Date();
-  const isSubscriptionActive = result.isSubscribed && (!result.subscriptionExpires || new Date(result.subscriptionExpires) > new Date());
-    
+
+  
 
   const tokenPayload = {
     authId: auth._id,
@@ -297,12 +294,37 @@ const loginAccount = async (payload) => {
     config.jwt.secret,
     config.jwt.expires_in
   );
-
   const refreshToken = jwtHelpers.createToken(
     tokenPayload,
     config.jwt.refresh_secret,
     config.jwt.refresh_expires_in
   );
+  
+
+  if (auth.role === ENUM_USER_ROLE.USER && !result.firstLogin){
+      await trialActivationForNewUser(auth._id);
+      return {
+      
+      isSubscribed: result.isSubscribed,
+      trialExpired: false,
+      trialExpiresAt: result.trialExpires,
+      accessToken: accessToken,
+      refreshToken: refreshToken
+    };
+
+  }
+
+  
+  const isTrialActive = result.trialExpires && new Date(result.trialExpires) > new Date();
+  const isSubscriptionActive = result.isSubscribed && (!result.subscriptionExpires || new Date(result.subscriptionExpires) > new Date());
+
+
+  // Existing code up to token creation
+  // Add subscription lookup
+
+  const subscriptionRecord = await Subscription.findOne({ user: result._id }).lean();
+  const productId = subscriptionRecord ? subscriptionRecord.productId : null;
+
 
   if (
     auth.role === ENUM_USER_ROLE.USER &&
@@ -312,16 +334,16 @@ const loginAccount = async (payload) => {
     return {
       statusCode: status.FORBIDDEN,
       isSubscribed: result.isSubscribed,
-      trialExpired: result.trialExpires,
+      trialExpired: true,
       trialExpiresAt: result.trialExpires,
       token: accessToken,
       message: "Your trial or Subscription is finished. Renew or buy a subscription to continue.",
     };
   }
 
-
-
   return {
+    isSubscribed: result.isSubscribed,
+    productId,
     accessToken,
     refreshToken,
   };
@@ -414,9 +436,9 @@ const changePassword = async (userData, payload) => {
       status.BAD_REQUEST,
       "Password and confirm password do not match"
     );
-    if(newPassword === oldPassword){
-      throw new ApiError(status.BAD_REQUEST, "already use this password previously")
-    }
+  if (newPassword === oldPassword) {
+    throw new ApiError(status.BAD_REQUEST, "already use this password previously")
+  }
 
   const isUserExist = await Auth.isAuthExist(email);
 
@@ -470,8 +492,7 @@ const updateFieldsWithCron = async (check) => {
 
   if (result.modifiedCount > 0)
     logger.info(
-      `Removed ${result.modifiedCount} expired ${
-        check === "activation" ? "activation" : "verification"
+      `Removed ${result.modifiedCount} expired ${check === "activation" ? "activation" : "verification"
       } code`
     );
 };

@@ -50,7 +50,14 @@ const auth =
               "Your account has been blocked. Please contact support for assistance."
             );
           }
+
+         
+
           if(user && user.trialExpires && new Date(user.trialExpires) < new Date() && !user.isSubscribed){
+            console.log(req.url)
+             if(req.url === "/google-play/verify-subscription"){
+              return next();
+            }
             throw new ApiError(
               status.UNAUTHORIZED,
               "Your trial period has expired or subscription has expired. Please subscribe to continue using the service."

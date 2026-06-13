@@ -4,6 +4,7 @@ const config = require("../../../config");
 const ApiError = require("../../../error/ApiError");
 const User = require("../user/User");
 const Payment = require("./payment.model");
+const Subscription = require("./subscription.model");
 const validateFields = require("../../../util/validateFields");
 const { logger, errorLogger } = require("../../../shared/logger");
 
@@ -99,25 +100,56 @@ const verifySubscriptionPurchase = async (userData, payload) => {
     amount = parseInt(subscriptionDetails.priceAmountMicros, 10) / 1000000;
   }
 
-  // Log/Create Payment record
-  let payment = await Payment.findOne({ purchaseToken });
-  if (!payment) {
-    payment = new Payment({
-      user: user._id,
-      packageType,
-      amount,
-      gateway: "google_play",
-      purchaseToken,
-      productId: subscriptionId,
-      packageName,
-      status: isExpired ? "unpaid" : "succeeded",
-    });
-  } else {
-    payment.status = isExpired ? "unpaid" : "succeeded";
-    payment.amount = amount;
-    payment.packageType = packageType;
-  }
-  await payment.save();
+    // Log/Create Payment record
+    let payment = await Payment.findOne({ purchaseToken });
+    if (!payment) {
+      payment = new Payment({
+        user: user._id,
+        packageType,
+        amount,
+        gateway: "google_play",
+        purchaseToken,
+        productId: subscriptionId,
+        packageName,
+        status: isExpired ? "unpaid" : "succeeded",
+      });
+    } else {
+      payment.status = isExpired ? "unpaid" : "succeeded";
+      payment.amount = amount;
+      payment.packageType = packageType;
+    }
+    await payment.save();
+
+    // Create/Update Subscription record
+    const startDate = subscriptionDetails.startTimeMillis
+      ? new Date(parseInt(subscriptionDetails.startTimeMillis, 10))
+      : new Date();
+    const endDate = new Date(expiryTimeMillis);
+    const nextPaymentDate = endDate; // Simplified; adjust if needed
+
+    let subscription = await Subscription.findOne({ purchaseToken });
+    if (!subscription) {
+      subscription = new Subscription({
+        user: user._id,
+        productId: subscriptionId,
+        purchaseToken,
+        startDate,
+        endDate,
+        nextPaymentDate,
+        status: isExpired ? "expired" : "activated",
+        autoRenewing: subscriptionDetails.autoRenewing,
+        amount,
+        gateway: "google_play",
+      });
+    } else {
+      subscription.status = isExpired ? "expired" : "activated";
+      subscription.startDate = startDate;
+      subscription.endDate = endDate;
+      subscription.nextPaymentDate = nextPaymentDate;
+      subscription.autoRenewing = subscriptionDetails.autoRenewing;
+      subscription.amount = amount;
+    }
+    await subscription.save();
 
   return {
     verified: !isExpired,
@@ -283,20 +315,54 @@ const handleGooglePlayWebhook = async (payload) => {
   const isExpired = expiryTimeMillis < Date.now();
 
   // Update associated user
-  const user = await User.findById(payment.user);
-  if (user) {
-    user.isSubscribed = !isExpired;
-    user.subscriptionExpires = new Date(expiryTimeMillis);
-    await user.save();
-    logger.info(`Updated user ${user._id} subscription status: isSubscribed=${user.isSubscribed}, expiry=${user.subscriptionExpires}`);
-  }
+    const user = await User.findById(payment.user);
+    if (user) {
+      user.isSubscribed = !isExpired;
+      user.subscriptionExpires = new Date(expiryTimeMillis);
+      await user.save();
+      logger.info(`Updated user ${user._id} subscription status: isSubscribed=${user.isSubscribed}, expiry=${user.subscriptionExpires}`);
+    }
 
-  // Update payment record status
-  payment.status = isExpired ? "unpaid" : "succeeded";
-  if (subscriptionDetails.priceAmountMicros) {
-    payment.amount = parseInt(subscriptionDetails.priceAmountMicros, 10) / 1000000;
-  }
-  await payment.save();
+    // Update or create Subscription record
+    const startDate = subscriptionDetails.startTimeMillis
+      ? new Date(parseInt(subscriptionDetails.startTimeMillis, 10))
+      : new Date();
+    const endDate = new Date(expiryTimeMillis);
+    const nextPaymentDate = endDate;
+    let subscription = await Subscription.findOne({ purchaseToken });
+    if (!subscription) {
+      subscription = new Subscription({
+        user: payment.user,
+        productId: subscriptionId,
+        purchaseToken,
+        startDate,
+        endDate,
+        nextPaymentDate,
+        status: isExpired ? "expired" : "activated",
+        autoRenewing: subscriptionDetails.autoRenewing,
+        amount: subscriptionDetails.priceAmountMicros
+          ? parseInt(subscriptionDetails.priceAmountMicros, 10) / 1000000
+          : 0,
+        gateway: "google_play",
+      });
+    } else {
+      subscription.status = isExpired ? "expired" : "activated";
+      subscription.startDate = startDate;
+      subscription.endDate = endDate;
+      subscription.nextPaymentDate = nextPaymentDate;
+      subscription.autoRenewing = subscriptionDetails.autoRenewing;
+      if (subscriptionDetails.priceAmountMicros) {
+        subscription.amount = parseInt(subscriptionDetails.priceAmountMicros, 10) / 1000000;
+      }
+    }
+    await subscription.save();
+
+    // Update payment record status
+    payment.status = isExpired ? "unpaid" : "succeeded";
+    if (subscriptionDetails.priceAmountMicros) {
+      payment.amount = parseInt(subscriptionDetails.priceAmountMicros, 10) / 1000000;
+    }
+    await payment.save();
 
   return {
     success: true,

@@ -52,6 +52,12 @@ const getPrivacyPolicy = catchAsync(async (req, res) => {
   });
 });
 
+
+const getPublicPrivacyPolicy = catchAsync(async (req, res) => {
+  const result = await ManageService.getPublicPrivacyPolicy();
+  res.send(result);
+});
+
 const deletePrivacyPolicy = catchAsync(async (req, res) => {
   const result = await ManageService.deletePrivacyPolicy(req.query);
   sendResponse(res, {
@@ -155,6 +161,7 @@ const deleteContactUs = catchAsync(async (req, res) => {
 const ManageController = {
   addPrivacyPolicy,
   getPrivacyPolicy,
+  getPublicPrivacyPolicy,
   deletePrivacyPolicy,
   addTermsConditions,
   getTermsConditions,
