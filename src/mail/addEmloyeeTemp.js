@@ -126,10 +126,10 @@ const addEmployeeTemp = (data) =>
   
           <p>Your employer has added you to manage household tasks like cleaning, grocery shopping, and cooking. Please log in to your account to get started. If you have any questions, feel free to reach out to your employer or contact us at <a href="mailto:thakursaad613@gmail.com">thakursaad613@gmail.com</a>.</p>
           <p>We’re looking forward to working with you!</p>
-          <p>Best regards,<br>The Tidy Bity Team</p>
+          <p>Best regards,<br>The Tidy Bayti Team</p>
         </div>
         <div class="footer">
-          <p>&copy; Tidy Bity - All Rights Reserved.</p>
+          <p>&copy; Tidy Bayti - All Rights Reserved.</p>
           <p><a href="https://yourwebsite.com/privacy">Privacy Policy</a> | <a href="https://yourwebsite.com/contact">Contact Support</a></p>
         </div>
       </body>
