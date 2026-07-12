@@ -21,7 +21,7 @@ const paymentSchema = new Schema(
     },
     gateway: {
       type: String,
-      enum: ["paypal", "stripe", "google_play"],
+      enum: ["paypal", "stripe", "google_play", "apple_app_store"],
       default: "paypal",
     },
     

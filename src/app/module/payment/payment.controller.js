@@ -2,6 +2,7 @@ const sendResponse = require("../../../shared/sendResponse");
 const catchAsync = require("../../../shared/catchAsync");
 const PaypalService = require("./paypal.service");
 const GooglePlayService = require("./googlePlay.service");
+const AppleStoreService = require("./appleStore.service");
 
 const successPage = catchAsync(async (req, res) => {
   res.render("success.ejs");
@@ -60,6 +61,29 @@ const handleGooglePlayWebhook = catchAsync(async (req, res) => {
   });
 });
 
+const verifyAppleSubscription = catchAsync(async (req, res) => {
+  const result = await AppleStoreService.verifySubscriptionPurchase(
+    req.user,
+    req.body
+  );
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Apple App Store subscription verified successfully",
+    data: result,
+  });
+});
+
+const handleAppleWebhook = catchAsync(async (req, res) => {
+  const result = await AppleStoreService.handleAppleWebhook(req.body);
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Apple App Store webhook notification processed",
+    data: result,
+  });
+});
+
 const PaymentController = {
   successPage,
   cancelPage,
@@ -67,6 +91,8 @@ const PaymentController = {
   verifyGooglePlaySubscription,
   verifyGooglePlayProduct,
   handleGooglePlayWebhook,
+  verifyAppleSubscription,
+  handleAppleWebhook,
 };
 
 module.exports = { PaymentController };

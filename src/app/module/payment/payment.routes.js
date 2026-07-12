@@ -26,6 +26,15 @@ router
   .post(
     "/google-play/webhook",
     PaymentController.handleGooglePlayWebhook
+  )
+  .post(
+    "/apple/verify-subscription",
+    auth(config.auth_level.user),
+    PaymentController.verifyAppleSubscription
+  )
+  .post(
+    "/apple/webhook",
+    PaymentController.handleAppleWebhook
   );
 
 module.exports = router;

@@ -63,6 +63,14 @@ const config = {
     privateKey: process.env.GOOGLE_PLAY_PRIVATE_KEY,
     packageName: process.env.GOOGLE_PLAY_PACKAGE_NAME,
   },
+  appleAppStore: {
+    sharedSecret: process.env.APPLE_SHARED_SECRET,
+    bundleId: process.env.APPLE_BUNDLE_ID,
+    environment: process.env.APPLE_ENVIRONMENT,
+    issuerId: process.env.APPLE_ISSUER_ID,
+    keyId: process.env.APPLE_KEY_ID,
+    privateKey: process.env.APPLE_PRIVATE_KEY,
+  },
 };
 
 // Validate configuration

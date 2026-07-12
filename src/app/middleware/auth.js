@@ -55,7 +55,7 @@ const auth =
 
           if(user && user.trialExpires && new Date(user.trialExpires) < new Date() && !user.isSubscribed){
             console.log(req.url)
-             if(req.url === "/google-play/verify-subscription"){
+             if(req.url === "/google-play/verify-subscription" || req.url === "/apple/verify-subscription"){
               return next();
             }
             throw new ApiError(

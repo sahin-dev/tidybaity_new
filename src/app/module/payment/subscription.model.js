@@ -16,7 +16,7 @@ const subscriptionSchema = new Schema(
     },
     autoRenewing: { type: Boolean },
     amount: { type: Number },
-    gateway: { type: String, enum: ["paypal", "stripe", "google_play"], default: "google_play" },
+    gateway: { type: String, enum: ["paypal", "stripe", "google_play", "apple_app_store"], default: "google_play" },
   },
   { timestamps: true }
 );
