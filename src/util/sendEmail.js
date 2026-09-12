@@ -27,7 +27,7 @@ const sendEmail = async (options) => {
   const { email, subject, html } = options;
 
   const mailOptions = {
-    from: `${config.smtp.NAME} <${config.smtp.smtp_mail}>`,
+    from: `no-reply@tidybayti.org`,
     to: email,
     date: formattedDate,
     signed_by: "bdCalling.com",
